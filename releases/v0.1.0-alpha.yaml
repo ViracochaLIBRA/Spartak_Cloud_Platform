@@ -11,7 +11,7 @@ components:
     commit: 7f0d94926be6770539d9059de4f08267e473f8d9
     unity: 6000.3.9f1
   app:
-    repository: https://github.com/ViracochaLIBRA/C-UnityProjects-BrainLink_App
+    repository: https://github.com/ViracochaLIBRA/BrainLink_App
     tag: v0.1.0-alpha.2
     commit: 2ec4552bdf2a15024ce91ae91b2a7782c3de34b7
     platform: Android

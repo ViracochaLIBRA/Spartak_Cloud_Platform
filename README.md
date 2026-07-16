@@ -20,7 +20,7 @@ user profile. External API access is a Beta capability and is not exposed in Alp
 | Component | Responsibility | Repository |
 | --- | --- | --- |
 | BrainLink SDK | First hardware integration and Android compatibility | [BrainLinkProSDK_Unity6](https://github.com/ViracochaLIBRA/BrainLinkProSDK_Unity6) |
-| BrainLink App | Android capture, local recovery and cloud upload | [BrainLink_App](https://github.com/ViracochaLIBRA/C-UnityProjects-BrainLink_App) |
+| BrainLink App | Android capture, local recovery and cloud upload | [BrainLink_App](https://github.com/ViracochaLIBRA/BrainLink_App) |
 | BrainLink Cloud | Private storage, processing, Pass aggregation and security rules | [BrainLink_Cloud](https://github.com/ViracochaLIBRA/BrainLink_Cloud) |
 | BrainLink Web | Authenticated user workspace at spartak.cloud | [BrainLink_Web](https://github.com/ViracochaLIBRA/BrainLink_Web) |
 
