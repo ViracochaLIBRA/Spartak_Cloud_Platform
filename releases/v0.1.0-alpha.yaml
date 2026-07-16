@@ -1,0 +1,46 @@
+release: v0.1.0-alpha
+status: frozen
+releasedAt: "2026-07-16"
+product: Spartak Cloud Platform
+environment: production
+
+components:
+  sdk:
+    repository: https://github.com/ViracochaLIBRA/BrainLinkProSDK_Unity6
+    tag: v1.0.0-unity6.3-android
+    commit: 7f0d94926be6770539d9059de4f08267e473f8d9
+    unity: 6000.3.9f1
+  app:
+    repository: https://github.com/ViracochaLIBRA/C-UnityProjects-BrainLink_App
+    tag: v0.1.0-alpha.2
+    commit: 2ec4552bdf2a15024ce91ae91b2a7782c3de34b7
+    platform: Android
+    packageId: com.viracochalibra.brainlinkapp
+    artifact:
+      name: BrainLinkApp.apk
+      sizeBytes: 72485477
+      sha256: DD03B69E3ED9E5DEB8F8D2B61BD6ACF2A54F37833F280F047750620BD51A2696
+  cloud:
+    repository: https://github.com/ViracochaLIBRA/BrainLink_Cloud
+    tag: v0.2.0-alpha.1
+    commit: 6fa768eccddda2e86f876f556ae6d31cdf7ec442
+    firebaseProject: brainlink-cloud-viracocha
+    region: northamerica-northeast1
+  web:
+    repository: https://github.com/ViracochaLIBRA/BrainLink_Web
+    tag: v0.1.0-alpha.1
+    commit: d48f1f01fe37e2bdf00a2c828e8488c419f2b384
+    url: https://spartak.cloud
+
+verification:
+  cloudTests: "8 passed"
+  cloudLint: passed
+  webBuild: passed
+  appManualAcceptance: passed
+  physicalDevice: Google Pixel 10
+  sensor: BrainLink Pro
+
+knownIssues:
+  - Restart BrainLink App after switching the Android Bluetooth radio off and on.
+  - Account export and deletion are not implemented in Alpha.
+  - Indicators are experimental wellness metrics and not medical diagnoses.
