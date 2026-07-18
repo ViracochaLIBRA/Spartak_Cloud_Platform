@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-009-pending-session", "scenario": "M-009", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "session": { "schemaVersion": "1.0", "sessionId": "synthetic-session-009", "title": "Synthetic pending session", "sessionType": "rest", "deviceName": "Synthetic BrainLink", "startedUtc": "2026-01-01T00:00:00Z", "status": "completed", "durationSeconds": 1, "sampleCount": 1, "uploadStatus": "uploaded", "processingStatus": "pending" }, "analysis": null }
+}

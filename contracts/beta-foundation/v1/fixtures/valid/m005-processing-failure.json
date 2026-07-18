@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-005-processing-failure", "scenario": "M-005", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "processingState": { "processingStatus": "failed", "processingVersion": "eeg-v1.0.0", "processingError": "INVALID_SESSION_DATA" }, "analysis": { "schemaVersion": "1.0", "sessionId": "synthetic-session-005", "status": "failed", "algorithmVersion": "eeg-v1.0.0", "generatedAt": "2026-01-01T00:00:03Z", "errorCode": "INVALID_SESSION_DATA", "errorMessage": "Synthetic malformed sample input." } }
+}

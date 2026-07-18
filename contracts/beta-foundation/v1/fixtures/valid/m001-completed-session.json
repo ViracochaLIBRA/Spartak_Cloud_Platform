@@ -1,0 +1,13 @@
+{
+  "fixtureVersion": "0.1",
+  "fixtureId": "M-001-completed-session",
+  "scenario": "M-001",
+  "synthetic": true,
+  "expectedOutcome": "accept",
+  "payload": {
+    "sampleFile": "samples/m001-valid-samples.csv",
+    "session": { "schemaVersion": "1.0", "sessionId": "synthetic-session-001", "title": "Synthetic focus session", "sessionType": "work", "deviceName": "Synthetic BrainLink", "startedUtc": "2026-01-01T00:00:00Z", "endedUtc": "2026-01-01T00:00:02Z", "status": "completed", "durationSeconds": 2, "sampleCount": 3, "uploadStatus": "uploaded", "processingStatus": "processed" },
+    "analysis": { "schemaVersion": "1.0", "sessionId": "synthetic-session-001", "status": "ready", "algorithmVersion": "eeg-v1.0.0", "generatedAt": "2026-01-01T00:00:03Z", "sampleCount": 3, "validSampleCount": 3, "malformedSampleCount": 0, "durationSeconds": 2, "signalQualityScore": 97.5, "confidence": 0.8954, "scores": { "focus": 60, "relaxation": 70, "stability": 83.67, "fatigueTrend": 0, "stressProxy": 38.24 }, "warnings": ["SHORT_SESSION"], "disclaimer": "Experimental wellness indicators; not a medical diagnosis." },
+    "passAggregate": { "schemaVersion": "1.0", "status": "ready", "sessionCount": 1, "totalDurationSeconds": 2, "totalSamples": 3, "totalSizeBytes": 300, "confidence": 0.8954, "signalQualityScore": 97.5, "overallIndex": 74.18, "scores": { "focus": 60, "relaxation": 70, "stability": 83.67, "fatigueTrend": 0, "stressProxy": 38.24 }, "modes": { "work": { "sessionCount": 1, "durationSeconds": 2 } }, "ranking": { "status": "unavailable", "label": "Building comparison cohort" }, "algorithmVersion": "eeg-v1.0.0" }
+  }
+}

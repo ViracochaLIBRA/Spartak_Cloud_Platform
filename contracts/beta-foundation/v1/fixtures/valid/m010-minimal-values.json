@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-010-minimal-values", "scenario": "M-010", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "session": { "schemaVersion": "1.0", "sessionId": "synthetic-session-010", "title": "Synthetic edge session", "sessionType": "rest", "deviceName": "Synthetic BrainLink", "startedUtc": "2026-01-01T00:00:00Z", "endedUtc": "2026-01-01T00:00:00Z", "status": "completed", "durationSeconds": 0, "sampleCount": 0, "uploadStatus": "local", "processingStatus": "pending" }, "bounds": { "confidence": [0, 1], "score": [0, 100], "signal": [0, 200] } }
+}

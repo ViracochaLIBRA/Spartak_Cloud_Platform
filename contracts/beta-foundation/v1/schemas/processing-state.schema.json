@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartak.cloud/contracts/processing-state/alpha",
+  "title": "SC-PROCESSING-STATE Alpha",
+  "type": "object",
+  "required": ["processingStatus"],
+  "properties": {
+    "processingStatus": { "enum": ["pending", "processing", "processed", "failed"] },
+    "processingVersion": { "type": "string" },
+    "processingError": { "type": "string", "maxLength": 100 },
+    "analysisPath": { "type": "string" },
+    "analysisConfidence": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-007-processing-lifecycle", "scenario": "M-007", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "allowedTransitions": [["pending", "processing"], ["processing", "processed"], ["processing", "failed"], ["failed", "processing"]], "terminalForGeneration": ["processed"] }
+}

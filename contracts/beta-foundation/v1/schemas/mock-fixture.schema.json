@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartak.cloud/contracts/mock-fixture/0.1",
+  "title": "SC-MOCK-FIXTURE 0.1 test-only proposed",
+  "type": "object",
+  "required": ["fixtureVersion", "fixtureId", "scenario", "synthetic", "expectedOutcome", "payload"],
+  "properties": {
+    "fixtureVersion": { "const": "0.1" },
+    "fixtureId": { "type": "string", "pattern": "^M-[0-9]{3}-" },
+    "scenario": { "pattern": "^M-[0-9]{3}$" },
+    "synthetic": { "const": true },
+    "expectedOutcome": { "enum": ["accept", "schema_reject", "semantic_reject", "unsupported_version"] },
+    "payload": { "type": "object" }
+  },
+  "additionalProperties": false
+}

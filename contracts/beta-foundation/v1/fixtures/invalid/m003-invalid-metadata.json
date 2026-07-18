@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-003-invalid-metadata", "scenario": "M-003", "synthetic": true, "expectedOutcome": "schema_reject",
+  "payload": { "session": { "schemaVersion": "1.0", "title": "Missing session identifier", "sessionType": "rest", "deviceName": "Synthetic BrainLink", "startedUtc": "not-a-date", "status": "completed", "durationSeconds": -1, "sampleCount": -1, "uploadStatus": "uploaded" }, "reasonCategory": "required_or_range" }
+}

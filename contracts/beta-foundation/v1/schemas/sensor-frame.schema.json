@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartak.cloud/contracts/sensor-frame/0.1",
+  "title": "SC-SENSOR-FRAME 0.1 test-only proposed",
+  "type": "object",
+  "required": ["contractVersion", "sequence", "elapsedMs", "utc", "raw", "signal", "attention", "meditation"],
+  "properties": {
+    "contractVersion": { "const": "0.1" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "elapsedMs": { "type": "integer", "minimum": 0 },
+    "utc": { "type": "string", "format": "date-time" },
+    "raw": { "type": "number" },
+    "signal": { "type": "number", "minimum": 0, "maximum": 200 },
+    "attention": { "type": "number", "minimum": 0, "maximum": 100 },
+    "meditation": { "type": "number", "minimum": 0, "maximum": 100 }
+  },
+  "additionalProperties": true
+}

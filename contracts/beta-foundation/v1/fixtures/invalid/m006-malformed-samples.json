@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-006-malformed-samples", "scenario": "M-006", "synthetic": true, "expectedOutcome": "semantic_reject",
+  "payload": { "sampleFile": "samples/m006-malformed-samples.csv", "reasonCategory": "missing_required_columns" }
+}

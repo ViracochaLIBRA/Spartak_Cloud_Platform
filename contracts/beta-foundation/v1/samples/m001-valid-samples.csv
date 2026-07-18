@@ -1,0 +1,4 @@
+sequence,elapsed_ms,utc,raw,signal,attention,meditation,delta,theta,low_alpha,high_alpha,low_beta,high_beta,low_gamma,high_gamma,blink,battery,heart_rate,temperature,gyro_x,gyro_y,gyro_z,hrv
+0,0,2026-01-01T00:00:00Z,10,5,50,60,100,80,30,30,20,20,10,10,0,90,70,36.5,0,0,0,"[800,810]"
+1,1000,2026-01-01T00:00:01Z,12,5,60,70,110,85,32,32,21,21,11,11,0,90,72,36.6,0,0,0,"[810,805]"
+2,2000,2026-01-01T00:00:02Z,11,5,70,80,120,90,34,34,22,22,12,12,0,89,71,36.5,0,0,0,"[805,800]"

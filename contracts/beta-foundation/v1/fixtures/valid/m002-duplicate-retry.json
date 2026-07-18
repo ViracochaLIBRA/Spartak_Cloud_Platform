@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-002-duplicate-retry", "scenario": "M-002", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "sessionId": "synthetic-session-002", "sourceGeneration": "synthetic-generation-1", "algorithmVersion": "eeg-v1.0.0", "attempts": 2, "expectedContributionCount": 1 }
+}

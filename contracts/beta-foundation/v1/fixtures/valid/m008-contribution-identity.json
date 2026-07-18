@@ -1,0 +1,4 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-008-contribution-identity", "scenario": "M-008", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "identityFields": ["sessionId", "sourceGeneration", "algorithmVersion"], "first": { "sessionId": "synthetic-session-008", "sourceGeneration": "1", "algorithmVersion": "eeg-v1.0.0" }, "retry": { "sessionId": "synthetic-session-008", "sourceGeneration": "1", "algorithmVersion": "eeg-v1.0.0" }, "expectedContributionCount": 1 }
+}

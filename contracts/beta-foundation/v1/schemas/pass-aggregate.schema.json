@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartak.cloud/contracts/pass-aggregate/1.0",
+  "title": "SC-PASS-AGGREGATE 1.0",
+  "type": "object",
+  "required": ["schemaVersion", "status", "sessionCount", "totalDurationSeconds", "totalSamples", "totalSizeBytes", "confidence", "signalQualityScore", "overallIndex", "scores", "modes", "ranking", "algorithmVersion"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "status": { "enum": ["ready", "empty"] },
+    "sessionCount": { "type": "integer", "minimum": 0 },
+    "totalDurationSeconds": { "type": "number", "minimum": 0 },
+    "totalSamples": { "type": "integer", "minimum": 0 },
+    "totalSizeBytes": { "type": "integer", "minimum": 0 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "signalQualityScore": { "type": "number", "minimum": 0, "maximum": 100 },
+    "overallIndex": { "type": "number", "minimum": 0, "maximum": 100 },
+    "scores": { "type": "object" },
+    "modes": { "type": "object" },
+    "ranking": { "type": "object", "required": ["status", "label"] },
+    "algorithmVersion": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true
+}
