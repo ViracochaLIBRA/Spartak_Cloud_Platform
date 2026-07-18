@@ -3,16 +3,18 @@
   "$id": "https://spartak.cloud/contracts/sensor-frame/0.1",
   "title": "SC-SENSOR-FRAME 0.1 test-only proposed",
   "type": "object",
-  "required": ["contractVersion", "sequence", "elapsedMs", "utc", "raw", "signal", "attention", "meditation"],
+  "required": ["contractVersion", "adapterId", "sessionId", "sequence", "monotonicTime", "capturedAt", "sampleType", "values", "quality", "device"],
   "properties": {
     "contractVersion": { "const": "0.1" },
+    "adapterId": { "type": "string", "minLength": 1 },
+    "sessionId": { "type": "string", "minLength": 1 },
     "sequence": { "type": "integer", "minimum": 0 },
-    "elapsedMs": { "type": "integer", "minimum": 0 },
-    "utc": { "type": "string", "format": "date-time" },
-    "raw": { "type": "number" },
-    "signal": { "type": "number", "minimum": 0, "maximum": 200 },
-    "attention": { "type": "number", "minimum": 0, "maximum": 100 },
-    "meditation": { "type": "number", "minimum": 0, "maximum": 100 }
+    "monotonicTime": { "type": "number", "minimum": 0, "description": "Monotonic milliseconds since session start." },
+    "capturedAt": { "type": "string", "format": "date-time" },
+    "sampleType": { "type": "string", "minLength": 1 },
+    "values": { "type": "object", "additionalProperties": { "type": "number" } },
+    "quality": { "type": "object", "additionalProperties": { "type": "number" } },
+    "device": { "type": "object" }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

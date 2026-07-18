@@ -8,6 +8,7 @@ This package is the language-neutral fixture source approved by `DEC-0004` and s
 - `SC-SESSION-METADATA`, `SC-ANALYSIS-RESULT`, `SC-PROCESSING-STATE` and `SC-PASS-AGGREGATE` preserve Alpha field names and meaning.
 - `SC-SENSOR-FRAME` and `SC-MOCK-FIXTURE` are test-only proposed contracts at version `0.1`.
 - Invalid fixtures declare an expected reason category; language-specific error text is not canonical.
+- Consumer pins include the SHA-256 of both the manifest and the complete checksum inventory.
 - This package does not authorize runtime migration, deployment or production data access.
 
 ## Validate
@@ -16,6 +17,6 @@ This package is the language-neutral fixture source approved by `DEC-0004` and s
 python contracts/beta-foundation/v1/validate_package.py
 ```
 
-The validator uses only the Python standard library. It verifies the manifest, JSON documents, scenario semantics, synthetic-data marker and SHA-256 checksums.
+The validator uses only the Python standard library. It applies the package's supported JSON Schema 2020-12 keywords to fixture envelopes and declared payload instances, then verifies scenario semantics, synthetic-data markers and the complete SHA-256 inventory.
 
 Execution evidence and per-language coverage are recorded in [`COMPATIBILITY_MATRIX.md`](COMPATIBILITY_MATRIX.md).

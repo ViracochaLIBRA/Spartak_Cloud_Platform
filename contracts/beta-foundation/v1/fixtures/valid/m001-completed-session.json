@@ -7,7 +7,49 @@
   "payload": {
     "sampleFile": "samples/m001-valid-samples.csv",
     "session": { "schemaVersion": "1.0", "sessionId": "synthetic-session-001", "title": "Synthetic focus session", "sessionType": "work", "deviceName": "Synthetic BrainLink", "startedUtc": "2026-01-01T00:00:00Z", "endedUtc": "2026-01-01T00:00:02Z", "status": "completed", "durationSeconds": 2, "sampleCount": 3, "uploadStatus": "uploaded", "processingStatus": "processed" },
-    "analysis": { "schemaVersion": "1.0", "sessionId": "synthetic-session-001", "status": "ready", "algorithmVersion": "eeg-v1.0.0", "generatedAt": "2026-01-01T00:00:03Z", "sampleCount": 3, "validSampleCount": 3, "malformedSampleCount": 0, "durationSeconds": 2, "signalQualityScore": 97.5, "confidence": 0.8954, "scores": { "focus": 60, "relaxation": 70, "stability": 83.67, "fatigueTrend": 0, "stressProxy": 38.24 }, "warnings": ["SHORT_SESSION"], "disclaimer": "Experimental wellness indicators; not a medical diagnosis." },
+    "analysis": {
+      "schemaVersion": "1.0",
+      "sessionId": "synthetic-session-001",
+      "status": "ready",
+      "algorithmVersion": "eeg-v1.0.0",
+      "generatedAt": "2026-01-01T00:00:03Z",
+      "sampleCount": 3,
+      "validSampleCount": 3,
+      "malformedSampleCount": 0,
+      "durationSeconds": 2,
+      "signalQualityScore": 97.5,
+      "confidence": 0.8954,
+      "scores": { "focus": 60, "relaxation": 70, "stability": 83.67, "fatigueTrend": 0, "stressProxy": 38.24 },
+      "metrics": {
+        "attention": { "count": 3, "mean": 60, "stdDev": 8.16, "min": 50, "max": 70, "trendPerMinute": 600 },
+        "meditation": { "count": 3, "mean": 70, "stdDev": 8.16, "min": 60, "max": 80 },
+        "raw": { "count": 3, "mean": 11, "stdDev": 0.82, "min": 10, "max": 12 },
+        "bands": {
+          "delta": { "count": 3, "mean": 110, "stdDev": 8.16, "min": 100, "max": 120 },
+          "theta": { "count": 3, "mean": 85, "stdDev": 4.08, "min": 80, "max": 90 },
+          "alpha": { "count": 3, "mean": 64, "stdDev": 3.27, "min": 60, "max": 68 },
+          "beta": { "count": 3, "mean": 42, "stdDev": 1.63, "min": 40, "max": 44 },
+          "gamma": { "count": 3, "mean": 22, "stdDev": 1.63, "min": 20, "max": 24 }
+        },
+        "ratios": {
+          "thetaBeta": { "count": 3, "mean": 2.02, "stdDev": 0.02, "min": 2, "max": 2.05 },
+          "alphaBeta": { "count": 3, "mean": 1.52, "stdDev": 0.02, "min": 1.5, "max": 1.55 }
+        },
+        "physiology": {
+          "heartRate": { "count": 3, "mean": 71, "stdDev": 0.82, "min": 70, "max": 72 },
+          "temperature": { "count": 3, "mean": 36.53, "stdDev": 0.05, "min": 36.5, "max": 36.6 },
+          "hrv": { "intervalCount": 6, "meanRrMs": 805, "sdnnMs": 4.08, "rmssdMs": 5.48 }
+        }
+      },
+      "warnings": ["SHORT_SESSION"],
+      "disclaimer": "Experimental wellness indicators; not a medical diagnosis.",
+      "ownerUid": "synthetic-user-001",
+      "sourceBucket": "synthetic-bucket",
+      "sourcePath": "users/synthetic-user-001/sessions/synthetic-session-001/samples.csv.gz",
+      "sourceGeneration": "synthetic-generation-1",
+      "sourceSizeBytes": 300,
+      "sessionType": "work"
+    },
     "passAggregate": { "schemaVersion": "1.0", "status": "ready", "sessionCount": 1, "totalDurationSeconds": 2, "totalSamples": 3, "totalSizeBytes": 300, "confidence": 0.8954, "signalQualityScore": 97.5, "overallIndex": 74.18, "scores": { "focus": 60, "relaxation": 70, "stability": 83.67, "fatigueTrend": 0, "stressProxy": 38.24 }, "modes": { "work": { "sessionCount": 1, "durationSeconds": 2 } }, "ranking": { "status": "unavailable", "label": "Building comparison cohort" }, "algorithmVersion": "eeg-v1.0.0" }
   }
 }

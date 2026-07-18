@@ -11,15 +11,31 @@
     { "id": "SC-MOCK-FIXTURE", "version": "0.1", "schema": "schemas/mock-fixture.schema.json", "status": "test-only-proposed" }
   ],
   "fixtures": [
-    { "id": "M-001-completed-session", "scenario": "M-001", "path": "fixtures/valid/m001-completed-session.json", "expectedOutcome": "accept" },
+    { "id": "M-001-completed-session", "scenario": "M-001", "path": "fixtures/valid/m001-completed-session.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-SESSION-METADATA", "instancePath": "/payload/session", "expected": "accept" },
+      { "contract": "SC-ANALYSIS-RESULT", "instancePath": "/payload/analysis", "expected": "accept" },
+      { "contract": "SC-PASS-AGGREGATE", "instancePath": "/payload/passAggregate", "expected": "accept" }
+    ] },
     { "id": "M-002-duplicate-retry", "scenario": "M-002", "path": "fixtures/valid/m002-duplicate-retry.json", "expectedOutcome": "accept" },
-    { "id": "M-003-invalid-metadata", "scenario": "M-003", "path": "fixtures/invalid/m003-invalid-metadata.json", "expectedOutcome": "schema_reject" },
-    { "id": "M-004-sensor-frames", "scenario": "M-004", "path": "fixtures/valid/m004-sensor-frames.json", "expectedOutcome": "accept" },
-    { "id": "M-005-processing-failure", "scenario": "M-005", "path": "fixtures/valid/m005-processing-failure.json", "expectedOutcome": "accept" },
+    { "id": "M-003-invalid-metadata", "scenario": "M-003", "path": "fixtures/invalid/m003-invalid-metadata.json", "expectedOutcome": "schema_reject", "schemaChecks": [
+      { "contract": "SC-SESSION-METADATA", "instancePath": "/payload/session", "expected": "reject", "reasonCategory": "required_or_range" }
+    ] },
+    { "id": "M-004-sensor-frames", "scenario": "M-004", "path": "fixtures/valid/m004-sensor-frames.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-SENSOR-FRAME", "instancePath": "/payload/frames/0", "expected": "accept" },
+      { "contract": "SC-SENSOR-FRAME", "instancePath": "/payload/frames/1", "expected": "accept" }
+    ] },
+    { "id": "M-005-processing-failure", "scenario": "M-005", "path": "fixtures/valid/m005-processing-failure.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-PROCESSING-STATE", "instancePath": "/payload/processingState", "expected": "accept" },
+      { "contract": "SC-ANALYSIS-RESULT", "instancePath": "/payload/analysis", "expected": "accept" }
+    ] },
     { "id": "M-006-malformed-samples", "scenario": "M-006", "path": "fixtures/invalid/m006-malformed-samples.json", "expectedOutcome": "semantic_reject" },
     { "id": "M-007-processing-lifecycle", "scenario": "M-007", "path": "fixtures/valid/m007-processing-lifecycle.json", "expectedOutcome": "accept" },
     { "id": "M-008-contribution-identity", "scenario": "M-008", "path": "fixtures/valid/m008-contribution-identity.json", "expectedOutcome": "accept" },
-    { "id": "M-009-pending-session", "scenario": "M-009", "path": "fixtures/valid/m009-pending-session.json", "expectedOutcome": "accept" },
-    { "id": "M-010-minimal-values", "scenario": "M-010", "path": "fixtures/valid/m010-minimal-values.json", "expectedOutcome": "accept" }
+    { "id": "M-009-pending-session", "scenario": "M-009", "path": "fixtures/valid/m009-pending-session.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-SESSION-METADATA", "instancePath": "/payload/session", "expected": "accept" }
+    ] },
+    { "id": "M-010-minimal-values", "scenario": "M-010", "path": "fixtures/valid/m010-minimal-values.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-SESSION-METADATA", "instancePath": "/payload/session", "expected": "accept" }
+    ] }
   ]
 }

@@ -17,10 +17,10 @@ Evidence recorded for `ASN-0005` on 2026-07-17. `PASS` means the named consumer 
 
 ## Executed Checks
 
-- Package: standard-library validator checked six schemas, ten deterministic synthetic fixtures, semantic rules and SHA-256 checksums.
-- Cloud: the full pytest suite passed with 13 tests, including canonical processor, aggregate, retry identity, failure and malformed-input checks; Ruff passed.
-- Web: five canonical mapping tests passed; the production build passed with the unchanged baseline output of 781.27 kB JavaScript and 234.52 kB gzip.
-- App: an additive Unity Editor validator and package pin were added, but execution is `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
+- Package: the standard-library validator applied declared JSON Schemas through 20 fixture/schema checks, then checked ten deterministic scenarios, semantic rules and the complete SHA-256 inventory.
+- Cloud: the full pytest suite passed with 14 tests, including the real processor, aggregate and production transaction idempotency guard; Ruff passed.
+- Web: five tests passed against the same pure production mappers used by the Firebase data adapter; the production build passed with 1,796 modules, 781.28 kB JavaScript and 234.51 kB gzip (effectively unchanged from baseline).
+- App: the additive Unity Editor validator and complete package pin were updated, but execution remains `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
 
 ## Review Requirement
 

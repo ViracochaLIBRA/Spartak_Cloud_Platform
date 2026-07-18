@@ -1,7 +1,7 @@
 {
   "fixtureVersion": "0.1", "fixtureId": "M-004-sensor-frames", "scenario": "M-004", "synthetic": true, "expectedOutcome": "accept",
   "payload": { "seed": 1701, "frames": [
-    { "contractVersion": "0.1", "sequence": 0, "elapsedMs": 0, "utc": "2026-01-01T00:00:00Z", "raw": 10, "signal": 5, "attention": 55, "meditation": 65 },
-    { "contractVersion": "0.1", "sequence": 1, "elapsedMs": 1000, "utc": "2026-01-01T00:00:01Z", "raw": 12, "signal": 5, "attention": 60, "meditation": 70 }
+    { "contractVersion": "0.1", "adapterId": "mock.brainlink", "sessionId": "synthetic-session-004", "sequence": 0, "monotonicTime": 0, "capturedAt": "2026-01-01T00:00:00Z", "sampleType": "eeg", "values": { "raw": 10, "attention": 55, "meditation": 65 }, "quality": { "signal": 5 }, "device": { "name": "Synthetic BrainLink", "model": "mock-v1" } },
+    { "contractVersion": "0.1", "adapterId": "mock.brainlink", "sessionId": "synthetic-session-004", "sequence": 1, "monotonicTime": 1000, "capturedAt": "2026-01-01T00:00:01Z", "sampleType": "eeg", "values": { "raw": 12, "attention": 60, "meditation": 70 }, "quality": { "signal": 5 }, "device": { "name": "Synthetic BrainLink", "model": "mock-v1" } }
   ] }
 }
