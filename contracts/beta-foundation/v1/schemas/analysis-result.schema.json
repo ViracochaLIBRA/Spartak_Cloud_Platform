@@ -19,6 +19,7 @@
     "scores": { "$ref": "#/$defs/scores" },
     "metrics": { "type": "object" },
     "neurodata": { "$ref": "#/$defs/neurodata" },
+    "libraXCandidate": { "$ref": "#/$defs/libraXCandidate" },
     "warnings": { "type": "array", "items": { "type": "string" } },
     "disclaimer": { "type": "string", "maxLength": 500 },
     "ownerUid": { "type": "string", "minLength": 1 },
@@ -38,6 +39,39 @@
     "numberArray": {
       "type": "array",
       "items": { "type": "number", "minimum": 0 }
+    },
+    "signedNumberArray": {
+      "type": "array",
+      "items": { "type": "number" }
+    },
+    "libraXCandidate": {
+      "type": "object",
+      "required": ["profileId", "profileVersion", "referenceRows", "observedRows", "signedDeviationPp", "euclideanDistance", "candidateConformityPct", "confidence", "algorithmVersion", "experimental"],
+      "properties": {
+        "profileId": { "const": "spiral-rows-70-20-10" },
+        "profileVersion": { "const": "0.1" },
+        "referenceRows": { "$ref": "#/$defs/threePartDistribution" },
+        "observedRows": { "$ref": "#/$defs/threePartDistribution" },
+        "signedDeviationPp": { "$ref": "#/$defs/threeSignedValues" },
+        "euclideanDistance": { "type": "number", "minimum": 0 },
+        "candidateConformityPct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "algorithmVersion": { "const": "libra-x-candidate-v0.1.0" },
+        "experimental": { "const": true }
+      },
+      "additionalProperties": false
+    },
+    "threePartDistribution": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0, "maximum": 1 },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "threeSignedValues": {
+      "allOf": [
+        { "$ref": "#/$defs/signedNumberArray" },
+        { "minItems": 3, "maxItems": 3 }
+      ]
     },
     "neurodata": {
       "type": "object",

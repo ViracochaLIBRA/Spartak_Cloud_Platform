@@ -5,7 +5,8 @@ This package is the language-neutral fixture source approved by `DEC-0004` and s
 ## Rules
 
 - Every fixture is synthetic and deterministic.
-- Package `1.1.0` adds an optional experimental `NEURODATA 0.1` observation to the existing ready analysis result.
+- Package `1.2.0` adds an optional experimental `LIBRA-X Candidate 0.1` interpretation alongside the existing `NEURODATA 0.1` observation.
+- LIBRA-X Candidate `0.1` compares bottom/middle/top row weights with the provisional `70/20/10` profile; it is not a validated norm.
 - Fibonacci values are frequency anchors, not a medical norm or an ideal EEG power distribution.
 - Matrix coordinates start at the bottom-left: C1-C3 are the bottom row, C4-C6 the middle row and C7-C9 the top row. Each row runs left to right.
 - `SC-SESSION-METADATA`, `SC-ANALYSIS-RESULT`, `SC-PROCESSING-STATE` and `SC-PASS-AGGREGATE` preserve Alpha field names and meaning.

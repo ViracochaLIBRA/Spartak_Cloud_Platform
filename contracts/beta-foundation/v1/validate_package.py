@@ -166,6 +166,13 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
         require(len(matrix["rows"]) == 3 and len(matrix["columns"]) == 3 and len(matrix["diagonals"]) == 2, "M-001: derivative size drift")
         require(abs(sum(matrix["rawCells"]) - matrix["total"]) < 1e-6, "M-001: raw matrix total drift")
         require(abs(sum(matrix["normalizedCells"]) - 1.0) < 1e-5, "M-001: normalized matrix total drift")
+        libra_x = payload["analysis"]["libraXCandidate"]
+        require(libra_x["profileId"] == "spiral-rows-70-20-10", "M-001: LIBRA-X profile drift")
+        require(libra_x["referenceRows"] == [0.7, 0.2, 0.1], "M-001: LIBRA-X reference drift")
+        require(len(libra_x["observedRows"]) == 3 and len(libra_x["signedDeviationPp"]) == 3, "M-001: LIBRA-X vector size drift")
+        require(abs(libra_x["euclideanDistance"] - 0.006083) < 1e-9, "M-001: LIBRA-X distance drift")
+        require(abs(libra_x["candidateConformityPct"] - 99.3917) < 1e-9, "M-001: LIBRA-X conformity drift")
+        require(libra_x["experimental"] is True, "M-001: LIBRA-X boundary drift")
         require(payload["passAggregate"]["sessionCount"] == 1, "M-001: aggregate mismatch")
         require((ROOT / payload["sampleFile"]).is_file(), "M-001: sample file missing")
     elif scenario == "M-002":
@@ -239,7 +246,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.1.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "1.2.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])

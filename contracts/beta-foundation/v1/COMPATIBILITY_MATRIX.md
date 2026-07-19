@@ -1,6 +1,6 @@
 # Compatibility Matrix
 
-Evidence recorded for `ASN-0005` on 2026-07-17. `PASS` means the named consumer executed locally. `PACKAGE` means the central validator checked the canonical fixture and its semantics. `NOT_RUN` is not a pass.
+Evidence updated for `ASN-0010` on 2026-07-19. `PASS` means the named consumer executed locally. `PACKAGE` means the central validator checked the canonical fixture and its semantics. `NOT_RUN` is not a pass.
 
 | Scenario | Package | Python / Cloud | TypeScript / Web | C# / App |
 |---|---|---|---|---|
@@ -18,8 +18,8 @@ Evidence recorded for `ASN-0005` on 2026-07-17. `PASS` means the named consumer 
 ## Executed Checks
 
 - Package: the standard-library validator applied declared JSON Schemas through 20 fixture/schema checks, then checked ten deterministic scenarios, semantic rules and the complete SHA-256 inventory.
-- Cloud: the full pytest suite passed with 14 tests, including the real processor, aggregate and production transaction idempotency guard; Ruff passed.
-- Web: five tests passed against the same pure production mappers used by the Firebase data adapter; the production build passed with 1,796 modules, 781.28 kB JavaScript and 234.51 kB gzip (effectively unchanged from baseline).
+- Cloud: the full pytest suite passed with 16 tests, including exact LIBRA-X Candidate output, the real processor, aggregate and production transaction idempotency guard; Ruff passed.
+- Web: five tests passed against the same pure production mappers used by the Firebase data adapter; the production build passed with 1,796 modules, 788.01 kB JavaScript and 236.37 kB gzip. Desktop and 390 px mobile visual checks passed with no browser errors or horizontal overflow.
 - App: the additive Unity Editor validator and complete package pin were updated, but execution remains `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
 
 ## Review Requirement

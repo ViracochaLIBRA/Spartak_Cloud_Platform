@@ -76,6 +76,18 @@
           "signalQualityScore": 97.5
         }
       },
+      "libraXCandidate": {
+        "profileId": "spiral-rows-70-20-10",
+        "profileVersion": "0.1",
+        "referenceRows": [0.7, 0.2, 0.1],
+        "observedRows": [0.702786, 0.195046, 0.102167],
+        "signedDeviationPp": [0.2786, -0.4954, 0.2167],
+        "euclideanDistance": 0.006083,
+        "candidateConformityPct": 99.3917,
+        "confidence": 0.8954,
+        "algorithmVersion": "libra-x-candidate-v0.1.0",
+        "experimental": true
+      },
       "warnings": ["SHORT_SESSION"],
       "disclaimer": "Experimental wellness indicators; not a medical diagnosis.",
       "ownerUid": "synthetic-user-001",
