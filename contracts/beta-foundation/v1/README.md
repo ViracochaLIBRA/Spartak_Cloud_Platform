@@ -5,6 +5,8 @@ This package is the language-neutral fixture source approved by `DEC-0004` and s
 ## Rules
 
 - Every fixture is synthetic and deterministic.
+- Package `1.1.0` adds an optional experimental `NEURODATA 0.1` observation to the existing ready analysis result.
+- Fibonacci values are frequency anchors, not a medical norm or an ideal EEG power distribution.
 - `SC-SESSION-METADATA`, `SC-ANALYSIS-RESULT`, `SC-PROCESSING-STATE` and `SC-PASS-AGGREGATE` preserve Alpha field names and meaning.
 - `SC-SENSOR-FRAME` and `SC-MOCK-FIXTURE` are test-only proposed contracts at version `0.1`.
 - Invalid fixtures declare an expected reason category; language-specific error text is not canonical.

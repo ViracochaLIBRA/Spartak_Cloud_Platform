@@ -1,6 +1,6 @@
 {
   "packageId": "spartak-cloud-beta-foundation-contracts",
-  "packageVersion": "1.0.0",
+  "packageVersion": "1.1.0",
   "fixtureEnvelopeVersion": "0.1",
   "contracts": [
     { "id": "SC-SESSION-METADATA", "version": "1.0", "schema": "schemas/session-metadata.schema.json" },

@@ -157,6 +157,13 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
     if scenario == "M-001":
         require(validate_session(payload["session"]), "M-001: invalid session")
         require(payload["analysis"]["status"] == "ready", "M-001: analysis not ready")
+        neurodata = payload["analysis"]["neurodata"]
+        matrix = neurodata["matrix"]
+        require(len(neurodata["frequencyAnchorsHz"]) == 9, "M-001: frequency anchor count drift")
+        require(len(matrix["rawCells"]) == 9 and len(matrix["normalizedCells"]) == 9, "M-001: matrix size drift")
+        require(len(matrix["rows"]) == 3 and len(matrix["columns"]) == 3 and len(matrix["diagonals"]) == 2, "M-001: derivative size drift")
+        require(abs(sum(matrix["rawCells"]) - matrix["total"]) < 1e-6, "M-001: raw matrix total drift")
+        require(abs(sum(matrix["normalizedCells"]) - 1.0) < 1e-5, "M-001: normalized matrix total drift")
         require(payload["passAggregate"]["sessionCount"] == 1, "M-001: aggregate mismatch")
         require((ROOT / payload["sampleFile"]).is_file(), "M-001: sample file missing")
     elif scenario == "M-002":
@@ -230,7 +237,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.0.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "1.1.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])

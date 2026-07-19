@@ -41,6 +41,39 @@
           "hrv": { "intervalCount": 6, "meanRrMs": 805, "sdnnMs": 4.08, "rmssdMs": 5.48 }
         }
       },
+      "neurodata": {
+        "schemaVersion": "0.1",
+        "converterVersion": "neurodata-converter-v0.1.0",
+        "matrixFormulaVersion": "neurodata-matrix-v0.1.0",
+        "deviceProfileId": "brainlink-thinkgear-v1",
+        "experimental": true,
+        "frequencyAnchorsHz": [3, 5, 8, 13, 21, 34, 55, 89, 144],
+        "sourceBands": {
+          "delta": 110,
+          "theta": 85,
+          "alpha": 32,
+          "lowBeta": 21,
+          "highBeta": 21,
+          "lowGamma": 11,
+          "midGamma": 11,
+          "mapping": {
+            "alpha": "0.618*lowAlpha+0.382*highAlpha",
+            "midGamma": "highGamma"
+          }
+        },
+        "matrix": {
+          "rawCells": [110, 85, 32, 21, 21, 21, 11, 11, 11],
+          "normalizedCells": [0.340557, 0.263158, 0.099071, 0.065015, 0.065015, 0.065015, 0.034056, 0.034056, 0.034056],
+          "rows": [0.702786, 0.195046, 0.102167],
+          "columns": [0.439628, 0.362229, 0.198142],
+          "diagonals": [0.439628, 0.198142],
+          "total": 323
+        },
+        "quality": {
+          "validSampleCount": 3,
+          "signalQualityScore": 97.5
+        }
+      },
       "warnings": ["SHORT_SESSION"],
       "disclaimer": "Experimental wellness indicators; not a medical diagnosis.",
       "ownerUid": "synthetic-user-001",

@@ -18,6 +18,7 @@
     "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
     "scores": { "$ref": "#/$defs/scores" },
     "metrics": { "type": "object" },
+    "neurodata": { "$ref": "#/$defs/neurodata" },
     "warnings": { "type": "array", "items": { "type": "string" } },
     "disclaimer": { "type": "string", "maxLength": 500 },
     "ownerUid": { "type": "string", "minLength": 1 },
@@ -34,6 +35,68 @@
     { "if": { "properties": { "status": { "const": "failed" } } }, "then": { "required": ["errorCode", "errorMessage", "sourceGeneration"] } }
   ],
   "$defs": {
+    "numberArray": {
+      "type": "array",
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "neurodata": {
+      "type": "object",
+      "required": ["schemaVersion", "converterVersion", "matrixFormulaVersion", "deviceProfileId", "experimental", "frequencyAnchorsHz", "sourceBands", "matrix", "quality"],
+      "properties": {
+        "schemaVersion": { "const": "0.1" },
+        "converterVersion": { "const": "neurodata-converter-v0.1.0" },
+        "matrixFormulaVersion": { "const": "neurodata-matrix-v0.1.0" },
+        "deviceProfileId": { "const": "brainlink-thinkgear-v1" },
+        "experimental": { "const": true },
+        "frequencyAnchorsHz": { "$ref": "#/$defs/numberArray" },
+        "sourceBands": {
+          "type": "object",
+          "required": ["delta", "theta", "alpha", "lowBeta", "highBeta", "lowGamma", "midGamma", "mapping"],
+          "properties": {
+            "delta": { "type": "number", "minimum": 0 },
+            "theta": { "type": "number", "minimum": 0 },
+            "alpha": { "type": "number", "minimum": 0 },
+            "lowBeta": { "type": "number", "minimum": 0 },
+            "highBeta": { "type": "number", "minimum": 0 },
+            "lowGamma": { "type": "number", "minimum": 0 },
+            "midGamma": { "type": "number", "minimum": 0 },
+            "mapping": {
+              "type": "object",
+              "required": ["alpha", "midGamma"],
+              "properties": {
+                "alpha": { "const": "0.618*lowAlpha+0.382*highAlpha" },
+                "midGamma": { "const": "highGamma" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "matrix": {
+          "type": "object",
+          "required": ["rawCells", "normalizedCells", "rows", "columns", "diagonals", "total"],
+          "properties": {
+            "rawCells": { "$ref": "#/$defs/numberArray" },
+            "normalizedCells": { "$ref": "#/$defs/numberArray" },
+            "rows": { "$ref": "#/$defs/numberArray" },
+            "columns": { "$ref": "#/$defs/numberArray" },
+            "diagonals": { "$ref": "#/$defs/numberArray" },
+            "total": { "type": "number", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "quality": {
+          "type": "object",
+          "required": ["validSampleCount", "signalQualityScore"],
+          "properties": {
+            "validSampleCount": { "type": "integer", "minimum": 0 },
+            "signalQualityScore": { "type": "number", "minimum": 0, "maximum": 100 }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
     "scores": {
       "type": "object",
       "required": ["focus", "relaxation", "stability", "fatigueTrend", "stressProxy"],
