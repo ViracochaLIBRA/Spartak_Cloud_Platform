@@ -1,6 +1,6 @@
 {
   "packageId": "spartak-cloud-beta-foundation-contracts",
-  "packageVersion": "1.4.0",
+  "packageVersion": "1.5.0",
   "fixtureEnvelopeVersion": "0.1",
   "contracts": [
     { "id": "SC-SESSION-METADATA", "version": "1.0", "schema": "schemas/session-metadata.schema.json" },
@@ -8,6 +8,7 @@
     { "id": "SC-PROCESSING-STATE", "version": "alpha", "schema": "schemas/processing-state.schema.json" },
     { "id": "SC-PASS-AGGREGATE", "version": "1.0", "schema": "schemas/pass-aggregate.schema.json" },
     { "id": "SC-SESSION-PAIR-RESULT", "version": "0.1", "schema": "schemas/session-pair-result.schema.json" },
+    { "id": "SC-PERSONAL-BASELINE-COMPARISON", "version": "0.1", "schema": "schemas/personal-baseline-comparison.schema.json" },
     { "id": "SC-SENSOR-FRAME", "version": "0.1", "schema": "schemas/sensor-frame.schema.json", "status": "test-only-proposed" },
     { "id": "SC-MOCK-FIXTURE", "version": "0.1", "schema": "schemas/mock-fixture.schema.json", "status": "test-only-proposed" }
   ],
@@ -18,7 +19,8 @@
       { "contract": "SC-PASS-AGGREGATE", "instancePath": "/payload/passAggregate", "expected": "accept" }
     ] },
     { "id": "M-002-duplicate-retry", "scenario": "M-002", "path": "fixtures/valid/m002-duplicate-retry.json", "expectedOutcome": "accept", "schemaChecks": [
-      { "contract": "SC-SESSION-PAIR-RESULT", "instancePath": "/payload/pairResult", "expected": "accept" }
+      { "contract": "SC-SESSION-PAIR-RESULT", "instancePath": "/payload/pairResult", "expected": "accept" },
+      { "contract": "SC-PERSONAL-BASELINE-COMPARISON", "instancePath": "/payload/personalBaseline", "expected": "accept" }
     ] },
     { "id": "M-003-invalid-metadata", "scenario": "M-003", "path": "fixtures/invalid/m003-invalid-metadata.json", "expectedOutcome": "schema_reject", "schemaChecks": [
       { "contract": "SC-SESSION-METADATA", "instancePath": "/payload/session", "expected": "reject", "reasonCategory": "required_or_range" }

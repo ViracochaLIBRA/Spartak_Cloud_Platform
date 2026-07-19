@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartak.cloud/contracts/personal-baseline-comparison/0.1",
+  "title": "SC-PERSONAL-BASELINE-COMPARISON 0.1",
+  "type": "object",
+  "required": ["schemaVersion", "algorithmVersion", "resultType", "baselineId", "activity", "phase", "status", "comparableSessionCount", "maxSessionCount", "currentSessionId", "sourceSessionIds", "metricMeans", "metricDeltas", "deltaLabels", "generatedAt", "limitations"],
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "algorithmVersion": { "const": "baseline-v0.1.0" },
+    "resultType": { "const": "PERSONAL_BASELINE_COMPARISON" },
+    "baselineId": { "type": "string", "pattern": "^[a-z0-9_-]+--[a-z0-9_-]+$" },
+    "activity": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["unavailable", "provisional", "usable", "established"] },
+    "comparableSessionCount": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "maxSessionCount": { "const": 20 },
+    "currentSessionId": { "type": "string", "minLength": 1 },
+    "sourceSessionIds": { "type": "array", "maxItems": 20, "items": { "type": "string", "minLength": 1 } },
+    "metricMeans": { "$ref": "#/$defs/metricSet" },
+    "metricDeltas": { "$ref": "#/$defs/deltaSet" },
+    "deltaLabels": {
+      "type": "object",
+      "properties": {
+        "focus": { "$ref": "#/$defs/deltaLabel" }, "relaxation": { "$ref": "#/$defs/deltaLabel" }, "stability": { "$ref": "#/$defs/deltaLabel" },
+        "fatigueTrend": { "$ref": "#/$defs/deltaLabel" }, "stressProxy": { "$ref": "#/$defs/deltaLabel" }, "stressControl": { "$ref": "#/$defs/deltaLabel" },
+        "recovery": { "$ref": "#/$defs/deltaLabel" }, "readiness": { "$ref": "#/$defs/deltaLabel" }, "neuroScore": { "$ref": "#/$defs/deltaLabel" }
+      },
+      "additionalProperties": false
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "unavailableReason": { "type": "string", "minLength": 1 },
+    "limitations": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "unavailable" } } },
+      "then": { "required": ["unavailableReason"] }
+    },
+    {
+      "if": { "properties": { "status": { "enum": ["provisional", "usable", "established"] } } },
+      "then": {
+        "properties": {
+          "metricMeans": { "required": ["focus", "relaxation", "stability", "fatigueTrend", "stressProxy", "stressControl", "recovery", "readiness", "neuroScore"] },
+          "metricDeltas": { "required": ["focus", "relaxation", "stability", "fatigueTrend", "stressProxy", "stressControl", "recovery", "readiness", "neuroScore"] },
+          "deltaLabels": { "required": ["focus", "relaxation", "stability", "fatigueTrend", "stressProxy", "stressControl", "recovery", "readiness", "neuroScore"] }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "metricSet": {
+      "type": "object",
+      "properties": {
+        "focus": { "type": "number", "minimum": 0, "maximum": 100 }, "relaxation": { "type": "number", "minimum": 0, "maximum": 100 }, "stability": { "type": "number", "minimum": 0, "maximum": 100 },
+        "fatigueTrend": { "type": "number", "minimum": 0, "maximum": 100 }, "stressProxy": { "type": "number", "minimum": 0, "maximum": 100 }, "stressControl": { "type": "number", "minimum": 0, "maximum": 100 },
+        "recovery": { "type": "number", "minimum": 0, "maximum": 100 }, "readiness": { "type": "number", "minimum": 0, "maximum": 100 }, "neuroScore": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "deltaSet": {
+      "type": "object",
+      "properties": {
+        "focus": { "type": "number", "minimum": -100, "maximum": 100 }, "relaxation": { "type": "number", "minimum": -100, "maximum": 100 }, "stability": { "type": "number", "minimum": -100, "maximum": 100 },
+        "fatigueTrend": { "type": "number", "minimum": -100, "maximum": 100 }, "stressProxy": { "type": "number", "minimum": -100, "maximum": 100 }, "stressControl": { "type": "number", "minimum": -100, "maximum": 100 },
+        "recovery": { "type": "number", "minimum": -100, "maximum": 100 }, "readiness": { "type": "number", "minimum": -100, "maximum": 100 }, "neuroScore": { "type": "number", "minimum": -100, "maximum": 100 }
+      },
+      "additionalProperties": false
+    },
+    "deltaLabel": { "enum": ["near", "moderate", "notable"] }
+  },
+  "additionalProperties": false
+}

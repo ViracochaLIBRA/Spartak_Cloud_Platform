@@ -21,6 +21,7 @@ Evidence updated for `ASN-0010` on 2026-07-19. `PASS` means the named consumer e
 - Cloud: the full pytest suite passed with 16 tests, including exact LIBRA-X Candidate output, the real processor, aggregate and production transaction idempotency guard; Ruff passed.
 - Package 1.3.0 keeps existing fields unchanged and adds `analysis.finalResult`; older App/Web consumers may ignore it.
 - Package 1.4.0 adds owner-scoped session-pair results and optional `analysis.pairResult`; existing single-session consumers remain compatible.
+- Package 1.5.0 adds owner-scoped rolling Personal Baseline documents and optional `analysis.personalBaseline`; existing session and pair consumers remain compatible.
 - Web: five tests passed against the same pure production mappers used by the Firebase data adapter; the production build passed with 1,796 modules, 788.01 kB JavaScript and 236.37 kB gzip. Desktop and 390 px mobile visual checks passed with no browser errors or horizontal overflow.
 - App: the additive Unity Editor validator and complete package pin were updated, but execution remains `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
 
