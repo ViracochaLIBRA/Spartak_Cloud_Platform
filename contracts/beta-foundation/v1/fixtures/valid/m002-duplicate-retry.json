@@ -1,4 +1,26 @@
 {
   "fixtureVersion": "0.1", "fixtureId": "M-002-duplicate-retry", "scenario": "M-002", "synthetic": true, "expectedOutcome": "accept",
-  "payload": { "sessionId": "synthetic-session-002", "sourceGeneration": "synthetic-generation-1", "algorithmVersion": "eeg-v1.0.0", "attempts": 2, "expectedContributionCount": 1 }
+  "payload": {
+    "sessionId": "synthetic-session-002",
+    "sourceGeneration": "synthetic-generation-1",
+    "algorithmVersion": "eeg-v1.0.0",
+    "attempts": 2,
+    "expectedContributionCount": 1,
+    "pairResult": {
+      "schemaVersion": "0.1",
+      "algorithmVersion": "before-after-v0.1.0",
+      "resultType": "PROGRAMMING_BEFORE_AFTER_RESULT",
+      "pairId": "programming-synthetic-002",
+      "activity": "programming",
+      "beforeSessionId": "synthetic-session-002-before",
+      "afterSessionId": "synthetic-session-002-after",
+      "status": "ready",
+      "quality": { "beforeGate": "usable", "afterGate": "usable", "confidence": 0.9, "signalQuality": 95 },
+      "metricDeltas": { "focus": 4.5, "relaxation": -2, "stability": 1, "fatigueTrend": 3, "stressProxy": -3, "stressControl": 3, "recovery": 5, "readiness": 6, "neuroScore": 6 },
+      "matrixCellDeltasPp": [1, 0, 0, 0, 0, 0, 0, 0, -1],
+      "versions": { "beforeAnalysis": "eeg-v1.0.0", "afterAnalysis": "eeg-v1.0.0", "beforeFinalResult": "0.1", "afterFinalResult": "0.1", "pair": "before-after-v0.1.0" },
+      "generatedAt": "2026-07-19T18:00:00Z",
+      "limitations": ["Synthetic contract comparison; not a medical diagnosis."]
+    }
+  }
 }

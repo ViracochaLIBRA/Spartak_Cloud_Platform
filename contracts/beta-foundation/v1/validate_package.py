@@ -187,6 +187,10 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
         require((ROOT / payload["sampleFile"]).is_file(), "M-001: sample file missing")
     elif scenario == "M-002":
         require(payload["attempts"] > payload["expectedContributionCount"], "M-002: retry not represented")
+        pair_result = payload["pairResult"]
+        require(pair_result["status"] == "ready", "M-002: pair result must be ready")
+        require(len(pair_result["matrixCellDeltasPp"]) == 9, "M-002: pair matrix must contain 9 cells")
+        require(pair_result["metricDeltas"]["focus"] == 4.5, "M-002: focus delta changed")
     elif scenario == "M-003":
         require(not validate_session(payload["session"]), "M-003: invalid session was accepted")
     elif scenario == "M-004":
@@ -256,7 +260,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.3.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "1.4.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])
