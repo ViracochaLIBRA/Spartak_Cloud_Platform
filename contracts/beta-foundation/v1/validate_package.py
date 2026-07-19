@@ -159,6 +159,8 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
         require(payload["analysis"]["status"] == "ready", "M-001: analysis not ready")
         neurodata = payload["analysis"]["neurodata"]
         matrix = neurodata["matrix"]
+        require(matrix["origin"] == "bottom-left", "M-001: matrix origin drift")
+        require(matrix["traversal"] == "left-to-right-bottom-to-top", "M-001: matrix traversal drift")
         require(len(neurodata["frequencyAnchorsHz"]) == 9, "M-001: frequency anchor count drift")
         require(len(matrix["rawCells"]) == 9 and len(matrix["normalizedCells"]) == 9, "M-001: matrix size drift")
         require(len(matrix["rows"]) == 3 and len(matrix["columns"]) == 3 and len(matrix["diagonals"]) == 2, "M-001: derivative size drift")

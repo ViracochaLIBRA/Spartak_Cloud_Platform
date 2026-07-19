@@ -74,8 +74,10 @@
         },
         "matrix": {
           "type": "object",
-          "required": ["rawCells", "normalizedCells", "rows", "columns", "diagonals", "total"],
+          "required": ["origin", "traversal", "rawCells", "normalizedCells", "rows", "columns", "diagonals", "total"],
           "properties": {
+            "origin": { "const": "bottom-left" },
+            "traversal": { "const": "left-to-right-bottom-to-top" },
             "rawCells": { "$ref": "#/$defs/numberArray" },
             "normalizedCells": { "$ref": "#/$defs/numberArray" },
             "rows": { "$ref": "#/$defs/numberArray" },
