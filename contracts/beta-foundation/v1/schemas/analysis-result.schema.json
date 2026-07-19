@@ -20,6 +20,7 @@
     "metrics": { "type": "object" },
     "neurodata": { "$ref": "#/$defs/neurodata" },
     "libraXCandidate": { "$ref": "#/$defs/libraXCandidate" },
+    "finalResult": { "$ref": "#/$defs/finalResult" },
     "warnings": { "type": "array", "items": { "type": "string" } },
     "disclaimer": { "type": "string", "maxLength": 500 },
     "ownerUid": { "type": "string", "minLength": 1 },
@@ -130,6 +131,143 @@
           },
           "additionalProperties": false
         }
+      },
+      "additionalProperties": false
+    },
+    "numericIndicator": {
+      "type": "object",
+      "required": ["value", "unit", "algorithmVersion", "sourceSessionId", "sourceFrameIds", "signalQuality", "confidence", "generatedAt"],
+      "properties": {
+        "value": { "type": "number", "minimum": 0, "maximum": 100 },
+        "unit": { "enum": ["percent", "score_0_100"] },
+        "algorithmVersion": { "type": "string", "minLength": 1 },
+        "sourceSessionId": { "type": "string", "minLength": 1 },
+        "sourceFrameIds": { "type": "array", "items": { "type": "string" } },
+        "signalQuality": { "type": "number", "minimum": 0, "maximum": 100 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "categoricalIndicator": {
+      "type": "object",
+      "required": ["value", "unit", "algorithmVersion", "sourceSessionId", "sourceFrameIds", "signalQuality", "confidence", "generatedAt"],
+      "properties": {
+        "value": { "type": "string", "minLength": 1 },
+        "unit": { "enum": ["cell_id", "matrix_row", "matrix_column"] },
+        "algorithmVersion": { "const": "neurometer-matrix-v0.1.0" },
+        "sourceSessionId": { "type": "string", "minLength": 1 },
+        "sourceFrameIds": { "type": "array", "items": { "type": "string" } },
+        "signalQuality": { "type": "number", "minimum": 0, "maximum": 100 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "generatedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "finalResult": {
+      "type": "object",
+      "required": ["schemaVersion", "resultType", "status", "experimental", "sessionId", "context", "quality", "neurometer", "osi", "versions", "generatedAt", "limitations"],
+      "properties": {
+        "schemaVersion": { "const": "0.1" },
+        "resultType": { "const": "SESSION_FINAL_RESULT" },
+        "status": { "const": "ready" },
+        "experimental": { "const": true },
+        "sessionId": { "type": "string", "minLength": 1 },
+        "context": {
+          "type": "object",
+          "required": ["activity", "phase", "purpose", "tags"],
+          "properties": {
+            "activity": { "type": "string", "minLength": 1 },
+            "phase": { "type": "string", "minLength": 1 },
+            "purpose": { "type": "string", "minLength": 1 },
+            "tags": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        },
+        "quality": {
+          "type": "object",
+          "required": ["gate", "signalQuality", "confidence", "algorithmVersion"],
+          "properties": {
+            "gate": { "enum": ["usable", "weak", "insufficient"] },
+            "signalQuality": { "type": "number", "minimum": 0, "maximum": 100 },
+            "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+            "algorithmVersion": { "const": "quality-gate-v0.1.0" }
+          },
+          "additionalProperties": false
+        },
+        "neurometer": {
+          "type": "object",
+          "required": ["schemaVersion", "algorithmVersion", "matrixIndicators", "stateIndicators"],
+          "properties": {
+            "schemaVersion": { "const": "0.1" },
+            "algorithmVersion": { "const": "neurometer-v0.1.0" },
+            "matrixIndicators": {
+              "type": "object",
+              "required": ["concentrationIndex", "lowerShare", "middleShare", "upperShare", "inputShare", "processingShare", "outputShare", "verticalBalance", "horizontalBalance", "dominantCell", "dominantRow", "dominantColumn"],
+              "properties": {
+                "concentrationIndex": { "$ref": "#/$defs/numericIndicator" },
+                "lowerShare": { "$ref": "#/$defs/numericIndicator" },
+                "middleShare": { "$ref": "#/$defs/numericIndicator" },
+                "upperShare": { "$ref": "#/$defs/numericIndicator" },
+                "inputShare": { "$ref": "#/$defs/numericIndicator" },
+                "processingShare": { "$ref": "#/$defs/numericIndicator" },
+                "outputShare": { "$ref": "#/$defs/numericIndicator" },
+                "verticalBalance": { "$ref": "#/$defs/numericIndicator" },
+                "horizontalBalance": { "$ref": "#/$defs/numericIndicator" },
+                "dominantCell": { "$ref": "#/$defs/categoricalIndicator" },
+                "dominantRow": { "$ref": "#/$defs/categoricalIndicator" },
+                "dominantColumn": { "$ref": "#/$defs/categoricalIndicator" }
+              },
+              "additionalProperties": false
+            },
+            "stateIndicators": {
+              "type": "object",
+              "required": ["focus", "relaxation", "stability", "fatigueTrend", "stressProxy", "stressControl", "recovery", "neuroScore", "readiness"],
+              "properties": {
+                "focus": { "$ref": "#/$defs/numericIndicator" },
+                "relaxation": { "$ref": "#/$defs/numericIndicator" },
+                "stability": { "$ref": "#/$defs/numericIndicator" },
+                "fatigueTrend": { "$ref": "#/$defs/numericIndicator" },
+                "stressProxy": { "$ref": "#/$defs/numericIndicator" },
+                "stressControl": { "$ref": "#/$defs/numericIndicator" },
+                "recovery": { "$ref": "#/$defs/numericIndicator" },
+                "neuroScore": { "$ref": "#/$defs/numericIndicator" },
+                "readiness": { "$ref": "#/$defs/numericIndicator" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "osi": {
+          "type": "object",
+          "required": ["activity", "score", "baselineStatus", "baselineId", "baselineDelta", "algorithmVersion"],
+          "properties": {
+            "activity": { "type": "string", "minLength": 1 },
+            "score": { "$ref": "#/$defs/numericIndicator" },
+            "baselineStatus": { "const": "unavailable" },
+            "baselineId": { "const": null },
+            "baselineDelta": { "const": null },
+            "algorithmVersion": { "const": "neuroscore-v0.1" }
+          },
+          "additionalProperties": false
+        },
+        "versions": {
+          "type": "object",
+          "required": ["analysis", "neurodata", "matrix", "neurometer", "qualityGate", "recovery", "neuroScore"],
+          "properties": {
+            "analysis": { "const": "eeg-v1.0.0" },
+            "neurodata": { "const": "neurodata-converter-v0.1.0" },
+            "matrix": { "const": "neurodata-matrix-v0.1.0" },
+            "neurometer": { "const": "neurometer-v0.1.0" },
+            "qualityGate": { "const": "quality-gate-v0.1.0" },
+            "recovery": { "const": "recovery-v0.1" },
+            "neuroScore": { "const": "neuroscore-v0.1" }
+          },
+          "additionalProperties": false
+        },
+        "generatedAt": { "type": "string", "format": "date-time" },
+        "limitations": { "type": "array", "items": { "type": "string" } }
       },
       "additionalProperties": false
     },

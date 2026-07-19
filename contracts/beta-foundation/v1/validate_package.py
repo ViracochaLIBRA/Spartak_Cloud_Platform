@@ -173,6 +173,16 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
         require(abs(libra_x["euclideanDistance"] - 0.006083) < 1e-9, "M-001: LIBRA-X distance drift")
         require(abs(libra_x["candidateConformityPct"] - 99.3917) < 1e-9, "M-001: LIBRA-X conformity drift")
         require(libra_x["experimental"] is True, "M-001: LIBRA-X boundary drift")
+        final_result = payload["analysis"]["finalResult"]
+        state = final_result["neurometer"]["stateIndicators"]
+        matrix_indicators = final_result["neurometer"]["matrixIndicators"]
+        require(final_result["quality"]["gate"] == "usable", "M-001: quality gate drift")
+        require(abs(state["recovery"]["value"] - 83.101) < 1e-9, "M-001: Recovery drift")
+        require(abs(state["readiness"]["value"] - 71.8972) < 1e-9, "M-001: Readiness drift")
+        require(state["readiness"]["value"] == state["neuroScore"]["value"], "M-001: NeuroScore drift")
+        require(matrix_indicators["dominantCell"]["value"] == "C1", "M-001: dominant cell drift")
+        require(final_result["osi"]["baselineStatus"] == "unavailable", "M-001: baseline invented")
+        require(final_result["osi"]["baselineDelta"] is None, "M-001: baseline delta invented")
         require(payload["passAggregate"]["sessionCount"] == 1, "M-001: aggregate mismatch")
         require((ROOT / payload["sampleFile"]).is_file(), "M-001: sample file missing")
     elif scenario == "M-002":
@@ -246,7 +256,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.2.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "1.3.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])

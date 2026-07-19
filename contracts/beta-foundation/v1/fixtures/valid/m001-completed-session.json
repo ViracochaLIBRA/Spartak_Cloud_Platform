@@ -6,7 +6,7 @@
   "expectedOutcome": "accept",
   "payload": {
     "sampleFile": "samples/m001-valid-samples.csv",
-    "session": { "schemaVersion": "1.0", "sessionId": "synthetic-session-001", "title": "Synthetic focus session", "sessionType": "work", "deviceName": "Synthetic BrainLink", "startedUtc": "2026-01-01T00:00:00Z", "endedUtc": "2026-01-01T00:00:02Z", "status": "completed", "durationSeconds": 2, "sampleCount": 3, "uploadStatus": "uploaded", "processingStatus": "processed" },
+    "session": { "schemaVersion": "1.0", "sessionId": "synthetic-session-001", "title": "Synthetic focus session", "sessionType": "work", "activity": "programming", "phase": "before", "purpose": "readiness_check", "tags": ["deep-work"], "deviceName": "Synthetic BrainLink", "startedUtc": "2026-01-01T00:00:00Z", "endedUtc": "2026-01-01T00:00:02Z", "status": "completed", "durationSeconds": 2, "sampleCount": 3, "uploadStatus": "uploaded", "processingStatus": "processed" },
     "analysis": {
       "schemaVersion": "1.0",
       "sessionId": "synthetic-session-001",
@@ -87,6 +87,58 @@
         "confidence": 0.8954,
         "algorithmVersion": "libra-x-candidate-v0.1.0",
         "experimental": true
+      },
+      "finalResult": {
+        "schemaVersion": "0.1",
+        "resultType": "SESSION_FINAL_RESULT",
+        "status": "ready",
+        "experimental": true,
+        "sessionId": "synthetic-session-001",
+        "context": { "activity": "programming", "phase": "before", "purpose": "readiness_check", "tags": ["deep-work"] },
+        "quality": { "gate": "usable", "signalQuality": 97.5, "confidence": 0.8954, "algorithmVersion": "quality-gate-v0.1.0" },
+        "neurometer": {
+          "schemaVersion": "0.1",
+          "algorithmVersion": "neurometer-v0.1.0",
+          "matrixIndicators": {
+            "concentrationIndex": { "value": 6.5015, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "lowerShare": { "value": 70.2786, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "middleShare": { "value": 19.5046, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "upperShare": { "value": 10.2167, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "inputShare": { "value": 43.9628, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "processingShare": { "value": 36.2229, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "outputShare": { "value": 19.8142, "unit": "percent", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "verticalBalance": { "value": 39.9381, "unit": "score_0_100", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "horizontalBalance": { "value": 75.8514, "unit": "score_0_100", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "dominantCell": { "value": "C1", "unit": "cell_id", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "dominantRow": { "value": "bottom", "unit": "matrix_row", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "dominantColumn": { "value": "left", "unit": "matrix_column", "algorithmVersion": "neurometer-matrix-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" }
+          },
+          "stateIndicators": {
+            "focus": { "value": 60.0, "unit": "score_0_100", "algorithmVersion": "eeg-v1.0.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "relaxation": { "value": 70.0, "unit": "score_0_100", "algorithmVersion": "eeg-v1.0.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "stability": { "value": 83.67, "unit": "score_0_100", "algorithmVersion": "eeg-v1.0.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "fatigueTrend": { "value": 0.0, "unit": "score_0_100", "algorithmVersion": "eeg-v1.0.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "stressProxy": { "value": 38.24, "unit": "score_0_100", "algorithmVersion": "eeg-v1.0.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "stressControl": { "value": 61.76, "unit": "score_0_100", "algorithmVersion": "neurometer-v0.1.0", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "recovery": { "value": 83.101, "unit": "score_0_100", "algorithmVersion": "recovery-v0.1", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "neuroScore": { "value": 71.8972, "unit": "score_0_100", "algorithmVersion": "neuroscore-v0.1", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+            "readiness": { "value": 71.8972, "unit": "score_0_100", "algorithmVersion": "neuroscore-v0.1", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" }
+          }
+        },
+        "osi": {
+          "activity": "programming",
+          "score": { "value": 71.8972, "unit": "score_0_100", "algorithmVersion": "neuroscore-v0.1", "sourceSessionId": "synthetic-session-001", "sourceFrameIds": [], "signalQuality": 97.5, "confidence": 0.8954, "generatedAt": "2026-01-01T00:00:03Z" },
+          "baselineStatus": "unavailable",
+          "baselineId": null,
+          "baselineDelta": null,
+          "algorithmVersion": "neuroscore-v0.1"
+        },
+        "versions": { "analysis": "eeg-v1.0.0", "neurodata": "neurodata-converter-v0.1.0", "matrix": "neurodata-matrix-v0.1.0", "neurometer": "neurometer-v0.1.0", "qualityGate": "quality-gate-v0.1.0", "recovery": "recovery-v0.1", "neuroScore": "neuroscore-v0.1" },
+        "generatedAt": "2026-01-01T00:00:03Z",
+        "limitations": [
+          "Experimental single-session indicators; not a medical diagnosis or validated norm.",
+          "Personal baseline and before/after comparison are not available in FINAL_RESULT v0.1."
+        ]
       },
       "warnings": ["SHORT_SESSION"],
       "disclaimer": "Experimental wellness indicators; not a medical diagnosis.",
