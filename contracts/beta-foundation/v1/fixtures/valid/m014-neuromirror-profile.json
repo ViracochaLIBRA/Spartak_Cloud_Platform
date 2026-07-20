@@ -1,0 +1,40 @@
+{
+  "fixtureVersion": "0.1",
+  "fixtureId": "M-014-neuromirror-profile",
+  "scenario": "M-014",
+  "synthetic": true,
+  "expectedOutcome": "accept",
+  "payload": {
+    "profile": {
+      "schemaVersion": "0.1",
+      "algorithmVersion": "neuromirror-profile-v0.1.0",
+      "resultType": "NEUROMIRROR_PROFILE",
+      "status": "building",
+      "experimental": true,
+      "minimumReadyContexts": 2,
+      "minimumUniqueSessions": 10,
+      "evidence": {
+        "observedContextCount": 3,
+        "readyContextCount": 1,
+        "uniqueSessionCount": 8,
+        "timeRange": { "from": "2026-01-01T00:00:00Z", "to": "2026-01-08T00:00:00Z" },
+        "sourcePatternIds": ["self_reflection--during"],
+        "sourceSessionIds": ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"]
+      },
+      "indicatorPortrait": [
+        { "indicator": "focus", "classification": "insufficient_cross_context_evidence", "supportContextCount": 1, "readyContextCount": 1, "agreement": 1, "contexts": [{ "contextId": "self_reflection--during", "classification": "rising" }] },
+        { "indicator": "relaxation", "classification": "insufficient_cross_context_evidence", "supportContextCount": 1, "readyContextCount": 1, "agreement": 1, "contexts": [{ "contextId": "self_reflection--during", "classification": "stable" }] },
+        { "indicator": "stability", "classification": "insufficient_cross_context_evidence", "supportContextCount": 0, "readyContextCount": 1, "agreement": 0, "contexts": [{ "contextId": "self_reflection--during", "classification": "no_strong_pattern" }] },
+        { "indicator": "fatigueTrend", "classification": "insufficient_cross_context_evidence", "supportContextCount": 1, "readyContextCount": 1, "agreement": 1, "contexts": [{ "contextId": "self_reflection--during", "classification": "falling" }] },
+        { "indicator": "stressProxy", "classification": "insufficient_cross_context_evidence", "supportContextCount": 0, "readyContextCount": 1, "agreement": 0, "contexts": [{ "contextId": "self_reflection--during", "classification": "no_strong_pattern" }] },
+        { "indicator": "stressControl", "classification": "insufficient_cross_context_evidence", "supportContextCount": 1, "readyContextCount": 1, "agreement": 1, "contexts": [{ "contextId": "self_reflection--during", "classification": "stable" }] },
+        { "indicator": "recovery", "classification": "insufficient_cross_context_evidence", "supportContextCount": 0, "readyContextCount": 1, "agreement": 0, "contexts": [{ "contextId": "self_reflection--during", "classification": "no_strong_pattern" }] },
+        { "indicator": "readiness", "classification": "insufficient_cross_context_evidence", "supportContextCount": 1, "readyContextCount": 1, "agreement": 1, "contexts": [{ "contextId": "self_reflection--during", "classification": "rising" }] },
+        { "indicator": "neuroScore", "classification": "insufficient_cross_context_evidence", "supportContextCount": 1, "readyContextCount": 1, "agreement": 1, "contexts": [{ "contextId": "self_reflection--during", "classification": "rising" }] }
+      ],
+      "contextFacets": [{ "contextId": "self_reflection--during", "activity": "self_reflection", "phase": "during", "observedPointCount": 8, "strongPatternCount": 6 }],
+      "limitations": ["Structured experimental evidence only; this is not a diagnosis or a generated personality narrative."],
+      "versions": { "pattern": "neuromirror-pattern-v0.1.0", "profile": "neuromirror-profile-v0.1.0" }
+    }
+  }
+}
