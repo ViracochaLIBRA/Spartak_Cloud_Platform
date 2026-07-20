@@ -24,6 +24,7 @@ Evidence updated for `ASN-0010` on 2026-07-19. `PASS` means the named consumer e
 - Package 1.4.0 adds owner-scoped session-pair results and optional `analysis.pairResult`; existing single-session consumers remain compatible.
 - Package 1.5.0 adds owner-scoped rolling Personal Baseline documents and optional `analysis.personalBaseline`; existing session and pair consumers remain compatible.
 - Package 1.6.0 adds deterministic NEUROMIRROR evidence and recommendation codes; no AI, forecast or command behavior is included.
+- Package 1.6.1 marks the same calculations as `deterministic_facts / session_observation`; formulas and recommendation codes are unchanged.
 - Web: eight tests passed against the same pure production mappers used by the Firebase data adapter; the production build passed with 1,796 modules, 805.66 kB JavaScript and 240.48 kB gzip. ASN-0015 visual checks remain pending.
 - App: the additive Unity Editor validator and complete package pin were updated, but execution remains `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
 

@@ -8,6 +8,8 @@
     "neuromirror": {
       "schemaVersion": "0.1",
       "algorithmVersion": "deterministic-neuromirror-v0.1.0",
+      "semanticLayer": "deterministic_facts",
+      "interpretationScope": "session_observation",
       "status": "ready",
       "experimental": true,
       "sourceSessionIds": ["synthetic-session-011"],
