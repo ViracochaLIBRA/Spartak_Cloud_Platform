@@ -10,6 +10,7 @@ This package is the language-neutral fixture source approved by `DEC-0004` and s
 - Package `1.5.0` adds `SC-PERSONAL-BASELINE-COMPARISON 0.1` for same-user, same-Activity and same-Phase rolling comparisons.
 - Package `1.6.0` adds deterministic `SC-NEUROMIRROR-RESULT 0.1` with evidence-backed observation and one bounded next action.
 - Package `1.6.1` adds optional semantic markers that identify this result as deterministic session facts, not a complete NEUROMIRROR profile.
+- Package `1.7.0` adds one versioned `NEUROMETER Timeline Point 0.1` per completed session; it contains observed values only and does not interpolate, forecast or interpret a personal pattern.
 - Package `1.2.0` added the optional experimental `LIBRA-X Candidate 0.1` interpretation alongside the existing `NEURODATA 0.1` observation.
 - LIBRA-X Candidate `0.1` compares bottom/middle/top row weights with the provisional `70/20/10` profile; it is not a validated norm.
 - Fibonacci values are frequency anchors, not a medical norm or an ideal EEG power distribution.

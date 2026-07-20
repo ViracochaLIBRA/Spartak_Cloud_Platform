@@ -219,6 +219,13 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
     elif scenario == "M-010":
         require(validate_session(payload["session"]), "M-010: boundary session invalid")
         require(payload["session"]["sampleCount"] == 0, "M-010: edge value drift")
+    elif scenario == "M-012":
+        point = payload["timelinePoint"]
+        require(point["sessionId"] == "synthetic-session-001", "M-012: source session drift")
+        require(point["quality"]["gate"] == "usable", "M-012: quality gate drift")
+        require(len(point["indicators"]) == 9, "M-012: indicator coverage drift")
+        require(point["indicators"]["readiness"] == point["indicators"]["neuroScore"], "M-012: readiness drift")
+        require(point["versions"]["timeline"] == point["algorithmVersion"], "M-012: version drift")
 
 
 def validate_schema_checks(
@@ -264,7 +271,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.6.1", "Unsupported package version")
+    require(manifest["packageVersion"] == "1.7.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])
@@ -286,7 +293,7 @@ def main() -> None:
         schema_check_count += validate_schema_checks(fixture, entry, schemas)
         validate_scenario(fixture)
 
-    require(scenarios == {f"M-{index:03d}" for index in range(1, 12)}, "Scenario coverage must be M-001..M-011")
+    require(scenarios == {f"M-{index:03d}" for index in range(1, 13)}, "Scenario coverage must be M-001..M-012")
     verify_checksums()
     print(
         f"Validated {len(schemas)} contracts, {len(ids)} synthetic fixtures "

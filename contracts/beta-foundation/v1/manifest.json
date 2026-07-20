@@ -1,6 +1,6 @@
 {
   "packageId": "spartak-cloud-beta-foundation-contracts",
-  "packageVersion": "1.6.1",
+  "packageVersion": "1.7.0",
   "fixtureEnvelopeVersion": "0.1",
   "contracts": [
     { "id": "SC-SESSION-METADATA", "version": "1.0", "schema": "schemas/session-metadata.schema.json" },
@@ -10,6 +10,7 @@
     { "id": "SC-SESSION-PAIR-RESULT", "version": "0.1", "schema": "schemas/session-pair-result.schema.json" },
     { "id": "SC-PERSONAL-BASELINE-COMPARISON", "version": "0.1", "schema": "schemas/personal-baseline-comparison.schema.json" },
     { "id": "SC-NEUROMIRROR-RESULT", "version": "0.1", "schema": "schemas/neuromirror-result.schema.json" },
+    { "id": "SC-NEUROMETER-TIMELINE-POINT", "version": "0.1", "schema": "schemas/neurometer-timeline-point.schema.json" },
     { "id": "SC-SENSOR-FRAME", "version": "0.1", "schema": "schemas/sensor-frame.schema.json", "status": "test-only-proposed" },
     { "id": "SC-MOCK-FIXTURE", "version": "0.1", "schema": "schemas/mock-fixture.schema.json", "status": "test-only-proposed" }
   ],
@@ -45,6 +46,9 @@
     ] },
     { "id": "M-011-neuromirror-result", "scenario": "M-011", "path": "fixtures/valid/m011-neuromirror-result.json", "expectedOutcome": "accept", "schemaChecks": [
       { "contract": "SC-NEUROMIRROR-RESULT", "instancePath": "/payload/neuromirror", "expected": "accept" }
+    ] },
+    { "id": "M-012-neurometer-timeline-point", "scenario": "M-012", "path": "fixtures/valid/m012-neurometer-timeline-point.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-NEUROMETER-TIMELINE-POINT", "instancePath": "/payload/timelinePoint", "expected": "accept" }
     ] }
   ]
 }

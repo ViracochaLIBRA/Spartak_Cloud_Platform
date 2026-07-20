@@ -1,0 +1,49 @@
+{
+  "fixtureVersion": "0.1",
+  "fixtureId": "M-012-neurometer-timeline-point",
+  "scenario": "M-012",
+  "synthetic": true,
+  "expectedOutcome": "accept",
+  "payload": {
+    "timelinePoint": {
+      "schemaVersion": "0.1",
+      "algorithmVersion": "neurometer-timeline-v0.1.0",
+      "resultType": "NEUROMETER_TIMELINE_POINT",
+      "status": "ready",
+      "experimental": true,
+      "sessionId": "synthetic-session-001",
+      "recordedAt": "2026-01-01T00:00:00Z",
+      "context": {
+        "activity": "programming",
+        "phase": "before",
+        "purpose": "readiness_check",
+        "tags": ["deep-work"]
+      },
+      "quality": {
+        "gate": "usable",
+        "signalQuality": 97.5,
+        "confidence": 0.8954
+      },
+      "indicators": {
+        "focus": 60.0,
+        "relaxation": 70.0,
+        "stability": 83.67,
+        "fatigueTrend": 0.0,
+        "stressProxy": 38.24,
+        "stressControl": 61.76,
+        "recovery": 83.101,
+        "readiness": 71.8972,
+        "neuroScore": 71.8972
+      },
+      "source": {
+        "analysisPath": "users/synthetic-user/sessions/synthetic-session-001/analysis/latest",
+        "analysisGeneratedAt": "2026-01-01T00:00:03Z"
+      },
+      "versions": {
+        "finalResult": "0.1",
+        "neurometer": "neurometer-v0.1.0",
+        "timeline": "neurometer-timeline-v0.1.0"
+      }
+    }
+  }
+}

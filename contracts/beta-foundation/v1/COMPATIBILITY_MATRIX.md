@@ -15,17 +15,19 @@ Evidence updated for `ASN-0010` on 2026-07-19. `PASS` means the named consumer e
 | M-009 pending session | PASS | PACKAGE | PASS | NOT_RUN |
 | M-010 boundary values | PASS | PACKAGE | PASS | NOT_RUN |
 | M-011 deterministic NEUROMIRROR | PASS | PASS | PASS | NOT_RUN |
+| M-012 NEUROMETER Timeline point | PASS | PASS | PASS | NOT_APPLICABLE |
 
 ## Executed Checks
 
-- Package: the standard-library validator applied nine declared JSON Schemas through 24 fixture/schema checks, then checked eleven deterministic scenarios, semantic rules and the complete SHA-256 inventory.
-- Cloud: the full pytest suite passed with 58 tests, including deterministic NEUROMIRROR rule boundaries, exact LIBRA-X Candidate output, the real processor, aggregate and production transaction idempotency guard; Ruff passed.
+- Package: the standard-library validator applies ten declared JSON Schemas through 26 fixture/schema checks, then checks twelve deterministic scenarios, semantic rules and the complete SHA-256 inventory.
+- Cloud: the full pytest suite passed with 62 tests, including exact Timeline point generation, rejection of incomplete evidence, deterministic NEUROMIRROR boundaries, the real processor and idempotency guards; Ruff passed.
 - Package 1.3.0 keeps existing fields unchanged and adds `analysis.finalResult`; older App/Web consumers may ignore it.
 - Package 1.4.0 adds owner-scoped session-pair results and optional `analysis.pairResult`; existing single-session consumers remain compatible.
 - Package 1.5.0 adds owner-scoped rolling Personal Baseline documents and optional `analysis.personalBaseline`; existing session and pair consumers remain compatible.
 - Package 1.6.0 adds deterministic NEUROMIRROR evidence and recommendation codes; no AI, forecast or command behavior is included.
 - Package 1.6.1 marks the same calculations as `deterministic_facts / session_observation`; formulas and recommendation codes are unchanged.
-- Web: eight tests passed against the same pure production mappers used by the Firebase data adapter; the production build passed with 1,796 modules, 805.66 kB JavaScript and 240.48 kB gzip. ASN-0015 visual checks remain pending.
+- Package 1.7.0 adds an idempotent session-level NEUROMETER timeline point with explicit source, context, quality and version evidence.
+- Web: eleven tests passed against the same pure production mappers and timeline summary used by the Firebase adapter; production and fixture builds passed. Desktop and 390-pixel mobile visual checks passed with no page overflow or browser errors.
 - App: the additive Unity Editor validator and complete package pin were updated, but execution remains `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
 
 ## Review Requirement
