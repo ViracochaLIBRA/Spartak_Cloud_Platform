@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": "0.1",
+  "fixtureId": "M-013-neuromirror-pattern-set",
+  "scenario": "M-013",
+  "synthetic": true,
+  "expectedOutcome": "accept",
+  "payload": {
+    "patternSet": {
+      "schemaVersion": "0.1",
+      "algorithmVersion": "neuromirror-pattern-v0.1.0",
+      "resultType": "NEUROMIRROR_PATTERN_SET",
+      "status": "ready",
+      "experimental": true,
+      "context": { "activity": "self_reflection", "phase": "during" },
+      "minimumPointCount": 5,
+      "observedPointCount": 5,
+      "timeRange": { "from": "2026-01-01T00:00:00Z", "to": "2026-01-05T00:00:00Z" },
+      "sourceSessionIds": ["s1", "s2", "s3", "s4", "s5"],
+      "patterns": [
+        { "indicator": "focus", "classification": "rising", "firstValue": 50, "latestValue": 64, "netChange": 14, "range": 14, "meaningfulMoveCount": 4, "directionConsistency": 1, "evidenceStrength": "moderate" },
+        { "indicator": "relaxation", "classification": "stable", "firstValue": 60, "latestValue": 62, "netChange": 2, "range": 5, "meaningfulMoveCount": 0, "directionConsistency": 0, "evidenceStrength": "moderate" },
+        { "indicator": "stability", "classification": "no_strong_pattern", "firstValue": 55, "latestValue": 57, "netChange": 2, "range": 16, "meaningfulMoveCount": 4, "directionConsistency": 0.5, "evidenceStrength": "limited" },
+        { "indicator": "fatigueTrend", "classification": "falling", "firstValue": 70, "latestValue": 55, "netChange": -15, "range": 15, "meaningfulMoveCount": 4, "directionConsistency": 1, "evidenceStrength": "moderate" },
+        { "indicator": "stressProxy", "classification": "no_strong_pattern", "firstValue": 45, "latestValue": 48, "netChange": 3, "range": 12, "meaningfulMoveCount": 2, "directionConsistency": 0.5, "evidenceStrength": "limited" },
+        { "indicator": "stressControl", "classification": "stable", "firstValue": 55, "latestValue": 54, "netChange": -1, "range": 6, "meaningfulMoveCount": 0, "directionConsistency": 0, "evidenceStrength": "moderate" },
+        { "indicator": "recovery", "classification": "no_strong_pattern", "firstValue": 62, "latestValue": 68, "netChange": 6, "range": 11, "meaningfulMoveCount": 2, "directionConsistency": 1, "evidenceStrength": "limited" },
+        { "indicator": "readiness", "classification": "rising", "firstValue": 52, "latestValue": 66, "netChange": 14, "range": 14, "meaningfulMoveCount": 4, "directionConsistency": 1, "evidenceStrength": "moderate" },
+        { "indicator": "neuroScore", "classification": "rising", "firstValue": 52, "latestValue": 66, "netChange": 14, "range": 14, "meaningfulMoveCount": 4, "directionConsistency": 1, "evidenceStrength": "moderate" }
+      ],
+      "limitations": ["Observed association only; direction is not automatically good or bad and does not prove causation."]
+    }
+  }
+}
