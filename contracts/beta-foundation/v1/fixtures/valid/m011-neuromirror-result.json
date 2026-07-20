@@ -1,0 +1,28 @@
+{
+  "fixtureVersion": "0.1",
+  "fixtureId": "M-011-neuromirror-result",
+  "scenario": "M-011",
+  "synthetic": true,
+  "expectedOutcome": "accept",
+  "payload": {
+    "neuromirror": {
+      "schemaVersion": "0.1",
+      "algorithmVersion": "deterministic-neuromirror-v0.1.0",
+      "status": "ready",
+      "experimental": true,
+      "sourceSessionIds": ["synthetic-session-011"],
+      "context": { "activity": "programming", "phase": "before" },
+      "quality": { "gate": "usable", "confidence": 0.9 },
+      "readiness": { "value": 72, "label": "high" },
+      "comparison": { "baselineId": "programming--before", "baselineStatus": "provisional", "readinessBaselineDelta": 4, "baselineRelation": "near", "pairId": null, "readinessAfterMinusBefore": null },
+      "conclusion": { "code": "high_readiness_not_below_baseline", "title": "Readiness is high and not below your comparable line", "detail": "The current readiness value is at or above the personal baseline." },
+      "recommendation": { "code": "compatible_with_selected_task", "text": "This measured state is compatible with starting the selected task; observe the After result." },
+      "evidence": [
+        { "metric": "readiness", "value": 72, "unit": "score_0_100", "relation": "at_or_above", "threshold": 70 },
+        { "metric": "readinessBaselineDelta", "value": 4, "unit": "points", "relation": "at_or_above", "threshold": 0 }
+      ],
+      "metricsUsed": ["readiness", "readinessBaselineDelta"],
+      "limitations": ["Synthetic deterministic interpretation; not a medical diagnosis."]
+    }
+  }
+}

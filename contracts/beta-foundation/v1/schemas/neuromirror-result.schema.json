@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spartak.cloud/contracts/neuromirror-result/0.1",
+  "title": "SC-NEUROMIRROR-RESULT 0.1",
+  "type": "object",
+  "required": ["schemaVersion", "algorithmVersion", "status", "experimental", "sourceSessionIds", "context", "quality", "readiness", "comparison", "conclusion", "recommendation", "evidence", "metricsUsed", "limitations"],
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "algorithmVersion": { "const": "deterministic-neuromirror-v0.1.0" },
+    "status": { "enum": ["ready", "limited"] },
+    "experimental": { "const": true },
+    "sourceSessionIds": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "context": {
+      "type": "object", "required": ["activity", "phase"],
+      "properties": { "activity": { "type": "string", "minLength": 1 }, "phase": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object", "required": ["gate", "confidence"],
+      "properties": { "gate": { "enum": ["usable", "weak", "insufficient"] }, "confidence": { "type": "number", "minimum": 0, "maximum": 1 } },
+      "additionalProperties": false
+    },
+    "readiness": {
+      "type": "object", "required": ["value", "label"],
+      "properties": { "value": { "type": "number", "minimum": 0, "maximum": 100 }, "label": { "enum": ["low", "moderate", "high"] } },
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object", "required": ["baselineId", "baselineStatus", "readinessBaselineDelta", "baselineRelation", "pairId", "readinessAfterMinusBefore"],
+      "properties": {
+        "baselineId": {}, "baselineStatus": { "type": "string" }, "readinessBaselineDelta": {},
+        "baselineRelation": { "enum": ["unavailable", "notably_above", "moderately_above", "near", "moderately_below", "notably_below"] },
+        "pairId": {}, "readinessAfterMinusBefore": {}
+      },
+      "additionalProperties": false
+    },
+    "conclusion": {
+      "type": "object", "required": ["code", "title", "detail"],
+      "properties": { "code": { "type": "string", "minLength": 1 }, "title": { "type": "string", "minLength": 1 }, "detail": { "type": "string", "minLength": 1 } },
+      "additionalProperties": false
+    },
+    "recommendation": {
+      "type": "object", "required": ["code", "text"],
+      "properties": {
+        "code": { "enum": ["repeat_low_confidence", "recovery_check_after_decrease", "recover_and_repeat_below_baseline", "reduce_load_and_remeasure", "compatible_with_selected_task", "build_personal_context", "continue_comparable_observation"] },
+        "text": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["metric", "value", "unit", "relation", "threshold"],
+        "properties": { "metric": { "type": "string", "minLength": 1 }, "value": { "type": "number" }, "unit": { "type": "string", "minLength": 1 }, "relation": { "type": "string", "minLength": 1 }, "threshold": {} },
+        "additionalProperties": false
+      }
+    },
+    "metricsUsed": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+  },
+  "additionalProperties": false
+}

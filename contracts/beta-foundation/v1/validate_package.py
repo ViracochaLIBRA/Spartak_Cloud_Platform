@@ -264,7 +264,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.5.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "1.6.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])
@@ -286,7 +286,7 @@ def main() -> None:
         schema_check_count += validate_schema_checks(fixture, entry, schemas)
         validate_scenario(fixture)
 
-    require(scenarios == {f"M-{index:03d}" for index in range(1, 11)}, "Scenario coverage must be M-001..M-010")
+    require(scenarios == {f"M-{index:03d}" for index in range(1, 12)}, "Scenario coverage must be M-001..M-011")
     verify_checksums()
     print(
         f"Validated {len(schemas)} contracts, {len(ids)} synthetic fixtures "
