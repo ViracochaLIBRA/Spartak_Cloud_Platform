@@ -1,6 +1,6 @@
 {
   "packageId": "spartak-cloud-beta-foundation-contracts",
-  "packageVersion": "1.9.0",
+  "packageVersion": "2.0.0",
   "fixtureEnvelopeVersion": "0.1",
   "contracts": [
     { "id": "SC-SESSION-METADATA", "version": "1.0", "schema": "schemas/session-metadata.schema.json" },
@@ -13,6 +13,7 @@
     { "id": "SC-NEUROMETER-TIMELINE-POINT", "version": "0.1", "schema": "schemas/neurometer-timeline-point.schema.json" },
     { "id": "SC-NEUROMIRROR-PATTERN-SET", "version": "0.1", "schema": "schemas/neuromirror-pattern-set.schema.json" },
     { "id": "SC-NEUROMIRROR-PROFILE", "version": "0.1", "schema": "schemas/neuromirror-profile.schema.json" },
+    { "id": "SC-CONTROLLED-AI-EXPLANATION", "version": "0.1", "schema": "schemas/controlled-ai-explanation.schema.json" },
     { "id": "SC-SENSOR-FRAME", "version": "0.1", "schema": "schemas/sensor-frame.schema.json", "status": "test-only-proposed" },
     { "id": "SC-MOCK-FIXTURE", "version": "0.1", "schema": "schemas/mock-fixture.schema.json", "status": "test-only-proposed" }
   ],
@@ -57,6 +58,9 @@
     ] },
     { "id": "M-014-neuromirror-profile", "scenario": "M-014", "path": "fixtures/valid/m014-neuromirror-profile.json", "expectedOutcome": "accept", "schemaChecks": [
       { "contract": "SC-NEUROMIRROR-PROFILE", "instancePath": "/payload/profile", "expected": "accept" }
+    ] },
+    { "id": "M-015-controlled-ai-explanation", "scenario": "M-015", "path": "fixtures/valid/m015-controlled-ai-explanation.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-CONTROLLED-AI-EXPLANATION", "instancePath": "/payload/explanation", "expected": "accept" }
     ] }
   ]
 }

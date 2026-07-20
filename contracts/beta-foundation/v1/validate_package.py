@@ -236,6 +236,11 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
         require(profile["status"] == "building", "M-014: maturity drift")
         require(len(profile["indicatorPortrait"]) == 9, "M-014: indicator coverage drift")
         require(profile["evidence"]["readyContextCount"] == 1, "M-014: context evidence drift")
+    elif scenario == "M-015":
+        explanation = payload["explanation"]
+        require(explanation["status"] == "blocked_by_evidence", "M-015: evidence gate drift")
+        require(explanation["modelPolicy"]["liveCallPerformed"] is False, "M-015: unexpected AI call")
+        require(explanation["content"]["observations"] == [], "M-015: blocked explanation invented content")
 
 
 def validate_schema_checks(
@@ -281,7 +286,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "1.9.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "2.0.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])
@@ -303,7 +308,7 @@ def main() -> None:
         schema_check_count += validate_schema_checks(fixture, entry, schemas)
         validate_scenario(fixture)
 
-    require(scenarios == {f"M-{index:03d}" for index in range(1, 15)}, "Scenario coverage must be M-001..M-014")
+    require(scenarios == {f"M-{index:03d}" for index in range(1, 16)}, "Scenario coverage must be M-001..M-015")
     verify_checksums()
     print(
         f"Validated {len(schemas)} contracts, {len(ids)} synthetic fixtures "

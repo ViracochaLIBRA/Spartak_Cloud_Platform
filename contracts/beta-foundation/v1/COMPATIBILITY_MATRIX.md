@@ -18,6 +18,7 @@ Evidence updated for `ASN-0010` on 2026-07-19. `PASS` means the named consumer e
 | M-012 NEUROMETER Timeline point | PASS | PASS | PASS | NOT_APPLICABLE |
 | M-013 NEUROMIRROR Pattern Set | PASS | PASS | PASS | NOT_APPLICABLE |
 | M-014 NEUROMIRROR Profile | PASS | PASS | PASS | NOT_APPLICABLE |
+| M-015 Controlled AI Explanation | PASS | PASS | PASS | NOT_APPLICABLE |
 
 ## Executed Checks
 
@@ -31,6 +32,7 @@ Evidence updated for `ASN-0010` on 2026-07-19. `PASS` means the named consumer e
 - Package 1.7.0 adds an idempotent session-level NEUROMETER timeline point with explicit source, context, quality and version evidence.
 - Package 1.8.0 adds bounded evidence-linked NEUROMIRROR pattern classification for exact comparable contexts; it does not add a profile, forecast or AI text.
 - Package 1.9.0 adds a structured cross-context NEUROMIRROR profile that remains building until evidence minimums are met and contains no AI narrative.
+- Package 2.0.0 adds a provider-bounded AI explanation envelope with evidence citations and a hard Profile maturity gate.
 - Web: eleven tests passed against the same pure production mappers and timeline summary used by the Firebase adapter; production and fixture builds passed. Desktop and 390-pixel mobile visual checks passed with no page overflow or browser errors.
 - App: the additive Unity Editor validator and complete package pin were updated, but execution remains `NOT_RUN`. The isolated Unity 6000.3.9f1 offline compile could not resolve the project's existing Firebase and UGUI package assemblies, and the main project was already open in another Unity process. No production assembly or package configuration was changed to bypass this limitation.
 

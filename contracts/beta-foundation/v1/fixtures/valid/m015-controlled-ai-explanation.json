@@ -1,0 +1,11 @@
+{
+  "fixtureVersion": "0.1", "fixtureId": "M-015-controlled-ai-explanation", "scenario": "M-015", "synthetic": true, "expectedOutcome": "accept",
+  "payload": { "explanation": {
+    "schemaVersion": "0.1", "algorithmVersion": "controlled-ai-explanation-v0.1.0", "resultType": "CONTROLLED_AI_EXPLANATION", "status": "blocked_by_evidence", "experimental": true,
+    "sourceProfile": { "algorithmVersion": "neuromirror-profile-v0.1.0", "status": "building", "readyContextCount": 1, "uniqueSessionCount": 8 },
+    "modelPolicy": { "provider": "openai", "model": "gpt-5.6-luna", "api": "responses", "liveCallPerformed": false },
+    "evidence": { "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "allowedRefs": ["profile/indicator/focus", "pattern/self_reflection--during"], "methodologyRefs": ["LIBRA-X_SOURCE_REVIEW_2026-07-19"] },
+    "content": { "language": "en", "summary": "", "observations": [], "methodologyNote": "" },
+    "limitations": ["Explanation is blocked until cross-context Profile evidence is ready.", "Experimental interpretation; not medical advice or diagnosis."]
+  } }
+}
