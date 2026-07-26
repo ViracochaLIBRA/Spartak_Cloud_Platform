@@ -1,0 +1,10 @@
+{
+  "packageId": "spartan-mind-shadow-source-contracts", "packageVersion": "0.1.0",
+  "contract": {"id": "SPARTAN-MIND-SHADOW-SOURCE", "version": "0.1", "schema": "schemas/spartan-mind-source.schema.json"},
+  "fixtures": [
+    {"id": "S-001-valid-ritual", "path": "fixtures/s001-valid-ritual.json", "expectedOutcome": "VALID"},
+    {"id": "S-002-valid-scenario", "path": "fixtures/s002-valid-scenario.json", "expectedOutcome": "VALID"},
+    {"id": "S-003-missing-split-band", "path": "fixtures/s003-missing-split-band.json", "expectedOutcome": "INVALID"},
+    {"id": "S-004-forbidden-raw-field", "path": "fixtures/s004-forbidden-raw-field.json", "expectedOutcome": "INVALID"}
+  ]
+}

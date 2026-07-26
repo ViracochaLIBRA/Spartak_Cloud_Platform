@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shadowSourceId", "idempotencyKey", "ownerId", "sessionId", "sourceGeneration", "sourceArchiveRef", "sessionRecordedAt", "targetCompleted", "mode", "activity", "phase", "bands", "quality", "sourceAlgorithmVersion", "sourceContractVersion"],
+  "properties": {
+    "shadowSourceId": {"type": "string", "minLength": 1}, "idempotencyKey": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "ownerId": {"type": "string", "minLength": 1}, "sessionId": {"type": "string", "minLength": 1}, "sourceGeneration": {"type": "string", "minLength": 1}, "sourceArchiveRef": {"type": "string", "pattern": "^source:[^:]+:[^:]+$"}, "sessionRecordedAt": {"type": "string", "format": "date-time"}, "targetCompleted": {"type": "boolean"}, "mode": {"type": "string", "enum": ["RITUAL", "SCENARIO", "INSTRUCTION"]}, "activity": {"type": "string", "minLength": 1}, "phase": {"type": "string", "enum": ["NONE", "BEFORE", "DURING", "AFTER"]}, "scenarioGroupId": {"type": "string", "minLength": 1},
+    "bands": {"type": "object", "additionalProperties": false, "required": ["delta", "theta", "lowAlpha", "highAlpha", "lowBeta", "highBeta", "lowGamma", "highGamma"], "properties": {"delta": {"type": "number", "minimum": 0}, "theta": {"type": "number", "minimum": 0}, "lowAlpha": {"type": "number", "minimum": 0}, "highAlpha": {"type": "number", "minimum": 0}, "lowBeta": {"type": "number", "minimum": 0}, "highBeta": {"type": "number", "minimum": 0}, "lowGamma": {"type": "number", "minimum": 0}, "highGamma": {"type": "number", "minimum": 0}}},
+    "quality": {"type": "object", "additionalProperties": false, "required": ["durationSeconds", "totalSamples", "validSamples", "signalQuality", "sourceIntegrity", "qualityRuleVersion"], "properties": {"durationSeconds": {"type": "number", "minimum": 0}, "totalSamples": {"type": "integer", "minimum": 0}, "validSamples": {"type": "integer", "minimum": 0}, "signalQuality": {"type": "number", "minimum": 0, "maximum": 1}, "sourceIntegrity": {"type": "string", "enum": ["COMPLETE", "INCOMPLETE"]}, "qualityRuleVersion": {"const": "spartan-mind-quality-v0.1"}}},
+    "sourceAlgorithmVersion": {"type": "string", "minLength": 1}, "sourceContractVersion": {"const": "spartan-mind-source-v0.1"}
+  }
+}
