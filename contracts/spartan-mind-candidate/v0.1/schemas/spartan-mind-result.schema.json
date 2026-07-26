@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object", "additionalProperties": true,
+  "required": ["resultId", "sourceSessionIds", "ownerId", "generatedAt", "processingState", "quality", "matrix", "limitations", "inputContractVersion", "qualityRuleVersion", "resultContractVersion"],
+  "properties": {"resultId": {"type": "string", "minLength": 1}, "sourceSessionIds": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}, "ownerId": {"type": "string", "minLength": 1}, "generatedAt": {"type": "string", "minLength": 1}, "processingState": {"type": "string", "enum": ["VALID", "LIMITED", "INVALID", "INTERRUPTED", "SCENARIO_VALID", "SCENARIO_REJECTED"]}, "quality": {"type": "object"}, "matrix": {"type": "object"}, "limitations": {"type": "array", "items": {"type": "string"}}, "inputContractVersion": {"const": "spartan-mind-input-v0.1"}, "qualityRuleVersion": {"const": "spartan-mind-quality-v0.1"}, "resultContractVersion": {"const": "spartan-mind-result-v0.1"}}
+}

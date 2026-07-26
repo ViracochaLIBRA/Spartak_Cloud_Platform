@@ -1,0 +1,21 @@
+{
+  "packageId": "spartan-mind-candidate-contracts",
+  "packageVersion": "0.1.0",
+  "fixtureEnvelopeVersion": "0.1",
+  "contracts": [
+    {"id": "SPARTAN-MIND-INPUT", "version": "0.1", "schema": "schemas/spartan-mind-input.schema.json"},
+    {"id": "SPARTAN-MIND-RESULT", "version": "0.1", "schema": "schemas/spartan-mind-result.schema.json"}
+  ],
+  "fixtures": [
+    {"id": "F-001-valid-ritual", "path": "fixtures/f001-valid-ritual.json", "expectedOutcome": "VALID"},
+    {"id": "F-002-repeatable-ritual", "path": "fixtures/f002-repeatable-ritual.json", "expectedOutcome": "VALID"},
+    {"id": "F-003-limited-quality", "path": "fixtures/f003-limited-quality.json", "expectedOutcome": "LIMITED"},
+    {"id": "F-004-missing-band", "path": "fixtures/f004-missing-band.json", "expectedOutcome": "INVALID"},
+    {"id": "F-005-interrupted", "path": "fixtures/f005-interrupted.json", "expectedOutcome": "INTERRUPTED"},
+    {"id": "F-006-scenario-chain", "path": "fixtures/f006-scenario-chain.json", "expectedOutcome": "SCENARIO_VALID"},
+    {"id": "F-007-limited-scenario", "path": "fixtures/f007-limited-scenario.json", "expectedOutcome": "SCENARIO_REJECTED"},
+    {"id": "F-008-delayed-context", "path": "fixtures/f008-delayed-context.json", "expectedOutcome": "VALID"},
+    {"id": "F-009-repeatable-reprocessing", "path": "fixtures/f009-repeatable-reprocessing.json", "expectedOutcome": "VALID"},
+    {"id": "F-010-zero-matrix", "path": "fixtures/f010-zero-matrix.json", "expectedOutcome": "INVALID"}
+  ]
+}
