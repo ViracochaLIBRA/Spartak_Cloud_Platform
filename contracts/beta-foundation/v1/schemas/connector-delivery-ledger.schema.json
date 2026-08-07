@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CONNECTOR_DELIVERY_LEDGER 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "grantId", "connectorId", "sourceResultId", "packageVersion", "idempotencyKey", "outcome", "occurredAt", "reasonCode", "deliveryState"],
+  "properties": {
+    "schemaVersion": {"const": "0.1"},
+    "grantId": {"type": "string", "minLength": 1},
+    "connectorId": {"const": "character.psycho.os"},
+    "sourceResultId": {"type": "string", "minLength": 1},
+    "packageVersion": {"const": "0.1"},
+    "idempotencyKey": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "outcome": {"enum": ["prepared_local", "blocked_no_grant", "blocked_expired", "blocked_revoked", "duplicate_suppressed"]},
+    "occurredAt": {"type": "string", "format": "date-time"},
+    "reasonCode": {"type": "string", "minLength": 1},
+    "deliveryState": {"const": "local_only_no_remote_delivery"}
+  }
+}

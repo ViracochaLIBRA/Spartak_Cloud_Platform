@@ -1,0 +1,3 @@
+{
+  "fixtureId": "M-020-trusted-grant-forbidden-group", "fixtureVersion": "0.1", "scenario": "M-020", "synthetic": true, "expectedOutcome": "schema_reject", "payload": {"reasonCategory": "prohibited_field_group", "grant": {"schemaVersion": "0.1", "grantId": "grant-synthetic-002", "ownerUid": "owner-synthetic-001", "connectorId": "character.psycho.os", "allowedFieldGroups": ["traceability", "raw_eeg"], "status": "active", "createdAt": "2026-07-20T12:00:00Z", "expiresAt": "2026-07-21T12:00:00Z", "policyVersion": "trusted-connector-policy-0.1", "noRawBoundary": "RAW is never grantable."}}
+}

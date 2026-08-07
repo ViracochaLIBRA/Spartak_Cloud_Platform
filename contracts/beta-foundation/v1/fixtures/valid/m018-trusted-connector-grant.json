@@ -1,0 +1,4 @@
+{
+  "fixtureId": "M-018-trusted-connector-grant", "fixtureVersion": "0.1", "scenario": "M-018", "synthetic": true, "expectedOutcome": "accept",
+  "payload": {"grant": {"schemaVersion": "0.1", "grantId": "grant-synthetic-001", "ownerUid": "owner-synthetic-001", "connectorId": "character.psycho.os", "allowedFieldGroups": ["traceability", "quality", "indicators"], "status": "active", "createdAt": "2026-07-20T12:00:00Z", "expiresAt": "2026-07-21T12:00:00Z", "policyVersion": "trusted-connector-policy-0.1", "noRawBoundary": "RAW EEG, samples, identity, credentials and elevated fields are never grantable."}}
+}

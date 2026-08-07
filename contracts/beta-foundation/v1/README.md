@@ -14,6 +14,8 @@ This package is the language-neutral fixture source approved by `DEC-0004` and s
 - Package `1.8.0` adds deterministic `NEUROMIRROR Pattern Set 0.1` evidence for one exact Activity, Phase and indicator; it does not create a profile, forecast, causal claim or AI text.
 - Package `1.9.0` adds structured `NEUROMIRROR Profile 0.1` evidence across ready contexts; it contains deterministic classifications only and no generated personality narrative.
 - Package `2.0.0` adds `Controlled AI Explanation 0.1`: evidence gating, bounded model policy and verifiable citations; it performs no provider call while Profile evidence is building.
+- Package `2.1.0` adds `CONNECTOR_PACKAGE 0.1`: a local-only envelope for permitted processed fields and a catalog vocabulary for system, trusted and public connectors. It creates no grant, delivery, transport or external connection.
+- Package `2.1.1` security-corrects `CONNECTOR_PACKAGE 0.1`: every payload block is structurally allowlisted, and synthetic negative coverage proves that prohibited nested fields are schema-rejected.
 - Package `1.2.0` added the optional experimental `LIBRA-X Candidate 0.1` interpretation alongside the existing `NEURODATA 0.1` observation.
 - LIBRA-X Candidate `0.1` compares bottom/middle/top row weights with the provisional `70/20/10` profile; it is not a validated norm.
 - Fibonacci values are frequency anchors, not a medical norm or an ideal EEG power distribution.

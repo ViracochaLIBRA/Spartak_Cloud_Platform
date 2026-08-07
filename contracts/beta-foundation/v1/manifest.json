@@ -1,6 +1,6 @@
 {
   "packageId": "spartak-cloud-beta-foundation-contracts",
-  "packageVersion": "2.0.0",
+  "packageVersion": "2.2.0",
   "fixtureEnvelopeVersion": "0.1",
   "contracts": [
     { "id": "SC-SESSION-METADATA", "version": "1.0", "schema": "schemas/session-metadata.schema.json" },
@@ -14,6 +14,9 @@
     { "id": "SC-NEUROMIRROR-PATTERN-SET", "version": "0.1", "schema": "schemas/neuromirror-pattern-set.schema.json" },
     { "id": "SC-NEUROMIRROR-PROFILE", "version": "0.1", "schema": "schemas/neuromirror-profile.schema.json" },
     { "id": "SC-CONTROLLED-AI-EXPLANATION", "version": "0.1", "schema": "schemas/controlled-ai-explanation.schema.json" },
+    { "id": "SC-CONNECTOR-PACKAGE", "version": "0.1", "schema": "schemas/connector-package.schema.json" },
+    { "id": "SC-TRUSTED-CONNECTOR-GRANT", "version": "0.1", "schema": "schemas/trusted-connector-grant.schema.json" },
+    { "id": "SC-CONNECTOR-DELIVERY-LEDGER", "version": "0.1", "schema": "schemas/connector-delivery-ledger.schema.json" },
     { "id": "SC-SENSOR-FRAME", "version": "0.1", "schema": "schemas/sensor-frame.schema.json", "status": "test-only-proposed" },
     { "id": "SC-MOCK-FIXTURE", "version": "0.1", "schema": "schemas/mock-fixture.schema.json", "status": "test-only-proposed" }
   ],
@@ -61,6 +64,20 @@
     ] },
     { "id": "M-015-controlled-ai-explanation", "scenario": "M-015", "path": "fixtures/valid/m015-controlled-ai-explanation.json", "expectedOutcome": "accept", "schemaChecks": [
       { "contract": "SC-CONTROLLED-AI-EXPLANATION", "instancePath": "/payload/explanation", "expected": "accept" }
-    ] }
+    ] },
+    { "id": "M-016-connector-package", "scenario": "M-016", "path": "fixtures/valid/m016-connector-package.json", "expectedOutcome": "accept", "schemaChecks": [
+      { "contract": "SC-CONNECTOR-PACKAGE", "instancePath": "/payload/connectorPackage", "expected": "accept" }
+    ] },
+    { "id": "M-017-connector-package-forbidden-fields", "scenario": "M-017", "path": "fixtures/invalid/m017-connector-package-forbidden-fields.json", "expectedOutcome": "schema_reject", "schemaChecks": [
+      { "contract": "SC-CONNECTOR-PACKAGE", "instancePath": "/payload/packages/0", "expected": "reject", "reasonCategory": "prohibited_nested_field" },
+      { "contract": "SC-CONNECTOR-PACKAGE", "instancePath": "/payload/packages/1", "expected": "reject", "reasonCategory": "prohibited_nested_field" },
+      { "contract": "SC-CONNECTOR-PACKAGE", "instancePath": "/payload/packages/2", "expected": "reject", "reasonCategory": "prohibited_nested_field" },
+      { "contract": "SC-CONNECTOR-PACKAGE", "instancePath": "/payload/packages/3", "expected": "reject", "reasonCategory": "prohibited_nested_field" },
+      { "contract": "SC-CONNECTOR-PACKAGE", "instancePath": "/payload/packages/4", "expected": "reject", "reasonCategory": "prohibited_nested_field" }
+    ] },
+    { "id": "M-018-trusted-connector-grant", "scenario": "M-018", "path": "fixtures/valid/m018-trusted-connector-grant.json", "expectedOutcome": "accept", "schemaChecks": [{ "contract": "SC-TRUSTED-CONNECTOR-GRANT", "instancePath": "/payload/grant", "expected": "accept" }] },
+    { "id": "M-019-connector-delivery-ledger", "scenario": "M-019", "path": "fixtures/valid/m019-connector-delivery-ledger.json", "expectedOutcome": "accept", "schemaChecks": [{ "contract": "SC-CONNECTOR-DELIVERY-LEDGER", "instancePath": "/payload/ledger", "expected": "accept" }] },
+    { "id": "M-020-trusted-grant-forbidden-group", "scenario": "M-020", "path": "fixtures/invalid/m020-trusted-grant-forbidden-group.json", "expectedOutcome": "schema_reject", "schemaChecks": [{ "contract": "SC-TRUSTED-CONNECTOR-GRANT", "instancePath": "/payload/grant", "expected": "reject", "reasonCategory": "prohibited_field_group" }] },
+    { "id": "M-021-ledger-package-leak", "scenario": "M-021", "path": "fixtures/invalid/m021-ledger-package-leak.json", "expectedOutcome": "schema_reject", "schemaChecks": [{ "contract": "SC-CONNECTOR-DELIVERY-LEDGER", "instancePath": "/payload/ledger", "expected": "reject", "reasonCategory": "ledger_payload_prohibited" }] }
   ]
 }

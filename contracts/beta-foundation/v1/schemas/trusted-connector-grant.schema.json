@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRUSTED_CONNECTOR_GRANT 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "grantId", "ownerUid", "connectorId", "allowedFieldGroups", "status", "createdAt", "expiresAt", "policyVersion", "noRawBoundary"],
+  "properties": {
+    "schemaVersion": {"const": "0.1"},
+    "grantId": {"type": "string", "minLength": 1},
+    "ownerUid": {"type": "string", "minLength": 1},
+    "connectorId": {"const": "character.psycho.os"},
+    "allowedFieldGroups": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["traceability", "quality", "indicators", "neurodata", "libra_x_methodology", "neuromirror_evidence"]}},
+    "status": {"enum": ["active", "expired", "revoked"]},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "revokedAt": {"type": "string", "format": "date-time"},
+    "policyVersion": {"const": "trusted-connector-policy-0.1"},
+    "noRawBoundary": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {"if": {"properties": {"status": {"const": "active"}}}, "then": {"not": {"required": ["revokedAt"]}}},
+    {"if": {"properties": {"status": {"const": "revoked"}}}, "then": {"required": ["revokedAt"]}}
+  ]
+}

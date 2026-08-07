@@ -1,0 +1,20 @@
+{
+  "fixtureVersion": "0.1",
+  "fixtureId": "M-016-connector-package",
+  "scenario": "M-016",
+  "synthetic": true,
+  "expectedOutcome": "accept",
+  "payload": {
+    "connectorPackage": {
+      "schemaVersion": "0.1",
+      "packageType": "CONNECTOR_PACKAGE",
+      "packageVersion": "0.1",
+      "createdAt": "2026-07-20T12:00:00Z",
+      "source": { "resultId": "synthetic-session-001", "resultType": "SESSION_FINAL_RESULT" },
+      "provenance": { "finalResultSchemaVersion": "0.1", "analysisAlgorithmVersion": "eeg-v1.0.0", "neurodataConverterVersion": "neurodata-v0.1.0", "neurometerAlgorithmVersion": "neurometer-v0.1.0" },
+      "classification": { "dataClass": "processed_sensitive_inference", "allowedFieldGroups": ["traceability", "quality", "indicators", "neurodata", "libra_x_methodology"], "excludedFieldClasses": ["raw_eeg", "raw_samples", "storage_paths", "device_identifiers", "credentials", "identity", "unrestricted_history", "internal_notes"] },
+      "payload": { "finalResult": { "sessionId": "synthetic-session-001", "context": { "activity": "programming", "phase": "before", "purpose": "focus" }, "quality": { "gate": "usable", "confidence": 0.93 }, "stateIndicators": {}, "matrixIndicators": {} }, "neurodata": { "schemaVersion": "0.1", "matrixFormulaVersion": "neurodata-matrix-v0.1.0" }, "libraX": { "experimental": true, "profileId": "spiral-rows-70-20-10" } },
+      "limitations": ["Local preview only. No grant, delivery, network transport, audit record or external connection exists.", "Contains processed experimental indicators only; not medical advice or diagnosis."]
+    }
+  }
+}

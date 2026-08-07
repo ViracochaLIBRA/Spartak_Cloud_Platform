@@ -70,6 +70,13 @@ def schema_errors(
         errors.append(f"{path}: expected {expected_type}")
         return errors
 
+    if "anyOf" in schema and not any(not schema_errors(instance, candidate, root_schema, path) for candidate in schema["anyOf"]):
+        errors.append(f"{path}: does not match any allowed schema")
+        return errors
+    if "not" in schema and not schema_errors(instance, schema["not"], root_schema, path):
+        errors.append(f"{path}: matches prohibited schema")
+        return errors
+
     if isinstance(instance, str):
         if len(instance) < schema.get("minLength", 0):
             errors.append(f"{path}: shorter than minLength")
@@ -241,6 +248,26 @@ def validate_scenario(fixture: dict[str, Any]) -> None:
         require(explanation["status"] == "blocked_by_evidence", "M-015: evidence gate drift")
         require(explanation["modelPolicy"]["liveCallPerformed"] is False, "M-015: unexpected AI call")
         require(explanation["content"]["observations"] == [], "M-015: blocked explanation invented content")
+    elif scenario == "M-016":
+        package = payload["connectorPackage"]
+        require(package["packageType"] == "CONNECTOR_PACKAGE", "M-016: package type drift")
+        excluded = set(package["classification"]["excludedFieldClasses"])
+        require({"raw_eeg", "credentials", "identity"} <= excluded, "M-016: prohibited classes must be excluded")
+        serialized = json.dumps(package, sort_keys=True).lower()
+        require("storagepath" not in serialized and "token" not in serialized, "M-016: prohibited data leaked")
+    elif scenario == "M-017":
+        require(set(payload["rejectedFields"]) == {"rawEeg", "storagePath", "deviceId", "email", "authToken"}, "M-017: prohibited-field coverage drift")
+    elif scenario == "M-018":
+        require(payload["grant"]["connectorId"] == "character.psycho.os", "M-018: trusted connector drift")
+        require("revokedAt" not in payload["grant"], "M-018: active grant must omit revokedAt")
+    elif scenario == "M-019":
+        ledger = payload["ledger"]
+        require(ledger["outcome"] == "prepared_local", "M-019: local preparation drift")
+        require(ledger["deliveryState"] == "local_only_no_remote_delivery", "M-019: remote delivery claim")
+    elif scenario == "M-020":
+        require("raw_eeg" in payload["grant"]["allowedFieldGroups"], "M-020: forbidden group coverage drift")
+    elif scenario == "M-021":
+        require("payload" in payload["ledger"], "M-021: ledger leak coverage drift")
 
 
 def validate_schema_checks(
@@ -286,7 +313,7 @@ def verify_checksums() -> None:
 
 def main() -> None:
     manifest = load_json("manifest.json")
-    require(manifest["packageVersion"] == "2.0.0", "Unsupported package version")
+    require(manifest["packageVersion"] == "2.2.0", "Unsupported package version")
     schemas: dict[str, dict[str, Any]] = {}
     for contract in manifest["contracts"]:
         schema = load_json(contract["schema"])
@@ -308,7 +335,7 @@ def main() -> None:
         schema_check_count += validate_schema_checks(fixture, entry, schemas)
         validate_scenario(fixture)
 
-    require(scenarios == {f"M-{index:03d}" for index in range(1, 16)}, "Scenario coverage must be M-001..M-015")
+    require(scenarios == {f"M-{index:03d}" for index in range(1, 22)}, "Scenario coverage must be M-001..M-021")
     verify_checksums()
     print(
         f"Validated {len(schemas)} contracts, {len(ids)} synthetic fixtures "

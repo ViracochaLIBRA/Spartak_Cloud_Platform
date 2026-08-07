@@ -1,0 +1,3 @@
+{
+  "fixtureId": "M-021-ledger-package-leak", "fixtureVersion": "0.1", "scenario": "M-021", "synthetic": true, "expectedOutcome": "schema_reject", "payload": {"reasonCategory": "ledger_payload_prohibited", "ledger": {"schemaVersion": "0.1", "grantId": "grant-synthetic-001", "connectorId": "character.psycho.os", "sourceResultId": "result-synthetic-001", "packageVersion": "0.1", "idempotencyKey": "7afc6cb40cc32cc65928d5642b41c44f33877d751862d067bba5a92014d0e324", "outcome": "prepared_local", "occurredAt": "2026-07-20T12:10:00Z", "reasonCode": "approved_local_preparation", "deliveryState": "local_only_no_remote_delivery", "payload": {"rawEeg": [1, 2, 3]}}}
+}
